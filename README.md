@@ -18,6 +18,7 @@ You don't need to install anything. The most valuable parts of this repo are the
 | Read | To learn |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the 3-layer model (Governance / Orchestration / Atomics) holds across two orchestrators |
+| [GATES.md](GATES.md) | **The auditable headline** — 6 pipeline gates, 26 constitutional articles, 9 hard-fail conditions, 2 scoring rubrics, 1 iteration cap. Read this if you want to understand how quality is enforced. |
 | [references/constitution.md](references/constitution.md) | 26 articles in two parts (SEO + content) — what makes agent output auditable (critic ≠ generator, deterministic aggregation, cited claims, voice authenticity, AI-slop hard fails) |
 | [references/quality-gates.md](references/quality-gates.md) | Fail-closed quality minimums — how to encode "don't ship slop" as runtime rules |
 | [skills/orchestrator/seo-orchestrator/SKILL.md](skills/orchestrator/seo-orchestrator/SKILL.md) | A real orchestrator routing table — 23 task types with mandatory tool-call minimums |
@@ -81,7 +82,7 @@ Drop-in install with `git clone ~/.claude/skills/seo` — full setup including A
 
 ## What makes it different
 
-1. **A unified constitution.** [references/constitution.md](references/constitution.md) — 26 articles in two parts. Part 1 (SEO) enforces critic-separate-from-generator, deterministic aggregation, cited baselines, cannibalization thresholds, canonical-only drift. Part 2 (content) adds specificity (≥7 entities per 100 words), sourced claims with tiered evidence, distinctive POV, banned-language hard fails, hard iteration cap (3), URL silo routing, auto-submit on publish, audio versioning, locked published directory.
+1. **A unified constitution + 6 enforcement gates.** [references/constitution.md](references/constitution.md) — 26 articles in two parts. Part 1 (SEO) enforces critic-separate-from-generator, deterministic aggregation, cited baselines, cannibalization thresholds, canonical-only drift. Part 2 (content) adds specificity (≥7 entities per 100 words), sourced claims with tiered evidence, distinctive POV, banned-language hard fails, hard iteration cap (3), URL silo routing, auto-submit on publish, audio versioning, locked published directory. [GATES.md](GATES.md) is the single-page inventory: **6 gates, 26 articles, 9 hard fails, 2 scoring rubrics, 1 iteration cap.**
 2. **Two orchestrators, one pipeline.** `seo-orchestrator` handles audits, strategy, and monitoring; `blog-orchestrator` handles research → write → audit → publish with leaf-agent spawning. They share the constitution, project config, scripts, and templates — and they hand off via the filesystem (blog reads from `research/seo/`, blog publish triggers SEO drift baselines).
 3. **Quality gates that fail closed.** [references/quality-gates.md](references/quality-gates.md) + [references/blog/quality-scoring.md](references/blog/quality-scoring.md) — content minimums by page type, doorway-page hard stops (≥50 location pages with only city swapped = blocked), 100-point quality rubric for blog posts, AI-slop pattern detection.
 4. **Multi-tenant by design.** Every script reads `.seo-config.json` at the project root. Drop the pack into any repo, add a 10-line config, and the same skills run for `acme.com`, `widgets.co`, or anything else — isolated cache dirs per slug.
