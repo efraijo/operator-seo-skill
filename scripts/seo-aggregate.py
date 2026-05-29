@@ -11,8 +11,8 @@ Usage:
     python3 seo-aggregate.py <project-seo-dir> [--output <path>]
 
 Example:
-    python3 seo-aggregate.py projects/celavii/research/seo
-    python3 seo-aggregate.py projects/celavii/research/seo --output analysis.json
+    python3 seo-aggregate.py projects/acme/research/seo
+    python3 seo-aggregate.py projects/acme/research/seo --output analysis.json
 
 The script saves two files:
     1. <project-seo-dir>/seo-aggregate-<date>.json  — full structured data
@@ -946,7 +946,7 @@ def generate_markdown_summary(data: dict) -> str:
 def main():
     if len(sys.argv) < 2:
         print("Usage: python3 seo-aggregate.py <project-seo-dir> [--output <filename>]")
-        print("Example: python3 seo-aggregate.py projects/celavii/research/seo")
+        print("Example: python3 seo-aggregate.py projects/acme/research/seo")
         sys.exit(2)
 
     seo_dir = sys.argv[1]

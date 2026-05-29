@@ -130,6 +130,31 @@ Constitution Article 8 mandates that any critic pass be run by a different model
 
 The spawn pattern is documented in `skills/orchestrator/seo-orchestrator/SKILL.md` and exercised in `TEST-PLAN.md` under each phase's "Spawn directive."
 
+### The content pipeline (blog-orchestrator)
+
+The second orchestrator at `skills/orchestrator/blog-orchestrator/SKILL.md` handles the content side. Unlike the SEO orchestrator (which routes to atomic sub-skills), the blog orchestrator **spawns leaf agents** with personalities loaded from [agents/](agents/):
+
+| Leaf agent | Personality file | Used in phase |
+|---|---|---|
+| `blog-researcher` | [agents/blog-researcher.md](agents/blog-researcher.md) | Brief → Research |
+| `blog-writer` | [agents/blog-writer.md](agents/blog-writer.md) | Outline → Draft |
+| `blog-rewriter` | [agents/blog-rewriter.md](agents/blog-rewriter.md) | Iterate / depth tuning |
+| `blog-seo` | [agents/blog-seo.md](agents/blog-seo.md) | Post-write validation |
+| `blog-reviewer` | [agents/blog-reviewer.md](agents/blog-reviewer.md) | Quality grading + AI-detect |
+
+The orchestrator runs at depth 0; it spawns leaves at depth 1 with `maxSpawnDepth=1` (leaves cannot spawn further — hard deny). Each leaf reads its personality file and follows the role's constraints.
+
+**Content pipeline phases:**
+
+```
+Brief    → Outline   → Write    → Review     → Factcheck → Cannibalization → Schema → Publish → Audio → Repurpose
+(brief)    (outline)   (writer)   (reviewer)   (factcheck) (cannib check)    (schema) (finalize) (audio) (repurpose)
+```
+
+Each phase has a Hard Iteration Cap of 3 (constitution Article 20). After 3 fails, escalate to human review — do not auto-iterate further.
+
+**Cross-pipeline handoff:** Publish (Article 24) triggers SEO drift baseline capture (Article 14). Blog reads from `research/seo/strategy-state*.json` to know which silos to write into (Article 23). The two orchestrators don't call each other — they hand off via the filesystem and the constitution.
+
 ---
 
 ## Layer 3 — Atomic sub-skills + tools
@@ -163,9 +188,10 @@ The atomic version is the implementation; the command version is the slash-comma
 | Category | Count | Examples |
 |---|---|---|
 | Apify actors | 9 | Ahrefs, Semrush, Moz, Ubersuggest, SERP, Trends, rank-checker, autocomplete, SEO Ranking |
-| OSS CLI wrappers | 7 | Lighthouse, Unlighthouse, PageSpeed, broken-link-checker, accessibility, sitemap-gen, schema-validator |
+| OSS CLI wrappers | 8 | Lighthouse, Unlighthouse, PageSpeed, broken-link-checker, accessibility, sitemap-gen, schema-validator, seo-crawl |
 | Google APIs | 6 | GSC query, GSC inspect, Indexing notify, CrUX history, GA4 report, Google auth |
 | Drift (SQLite) | 4 | baseline, compare, report, history |
+| Blog pipeline | 10 | blog_finalize, blog_preflight, blog_validate, blog_source_verify, blog_vocab_analyze, blog_pipeline, analyze_blog, ai_detect, seo_check, strategy_progress |
 | Data processing | 6 | fetch_page, parse_html, analyze_visual, seo-aggregate, project_config |
 | Utilities | 8 | extract-headings, generate-interlink-map, generate-schema, estimate-revenue, validate-proposal |
 

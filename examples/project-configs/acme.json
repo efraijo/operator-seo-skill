@@ -1,0 +1,66 @@
+{
+  "project": "acme",
+  "primary_domain": "acme.com",
+  "blog_path_prefix": "/blog",
+  "platform_auto_generates": [
+    "ogImage",
+    "ogTitle",
+    "ogDescription",
+    "twitterCard",
+    "twitterImage",
+    "canonical",
+    "canonicalUrl",
+    "category",
+    "authorRole",
+    "authorBio",
+    "authorImage"
+  ],
+  "title": {
+    "min_len": 40,
+    "max_len": 60,
+    "power_words": [
+      "why", "how", "guide", "best", "essential", "proven", "complete",
+      "ultimate", "definitive", "playbook", "blueprint", "framework",
+      "mistakes", "secrets", "checklist", "anatomy", "rules"
+    ]
+  },
+  "description": {
+    "min_len": 150,
+    "max_len": 160,
+    "cta_verbs": [
+      "see", "learn", "discover", "find out", "explore", "read", "understand",
+      "get", "uncover", "compare", "check", "watch"
+    ],
+    "require_digit": true,
+    "max_keyword_repeats": 1
+  },
+  "links": {
+    "internal_min": 3,
+    "internal_max": 10,
+    "external_min": 3,
+    "internal_prefix": "/blog/",
+    "self_domain_pattern": "acme\\.com",
+    "distribution_min_section_coverage": 0.5
+  },
+  "anchor": {
+    "banned_phrases": [
+      "click here", "read more", "this article", "this post",
+      "learn more", "here", "this link"
+    ],
+    "min_words": 2,
+    "allow_proper_noun_single_word": true
+  },
+  "slug": {
+    "max_len": 75,
+    "stop_words": ["the", "a", "an", "and", "of", "in", "on", "at", "to", "for"],
+    "forbid_dates": true,
+    "allowed_chars_pattern": "^[a-z0-9-]+$"
+  },
+  "ai_detect": {
+    "max_risk": "MODERATE",
+    "block_on_high": true
+  },
+  "scoring": {
+    "rubric": "references/seo-rubric.md"
+  }
+}

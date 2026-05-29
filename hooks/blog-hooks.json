@@ -1,0 +1,37 @@
+{
+  "_comment": "Phase 1 placeholder — Phase 2D wires real PostToolUse content validation",
+  "_phase_1_status": "placeholder, no active hooks",
+  "_phase_2D_planned": [
+    {
+      "event": "PostToolUse",
+      "matcher": {
+        "tool_name": "Write|Edit",
+        "file_pattern": ".*/content/blog/(intermediate|drafts)/.*\\.mdx$"
+      },
+      "command": "$HOME/dev/workspace/skills/blogger/scripts/blog_preflight.py $TOOL_INPUT_path",
+      "_purpose": "Auto-run preflight on MDX edits in intermediate/ — block save (exit 2) on HIGH-severity findings",
+      "block_on_exit_code": 2
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": {
+        "tool_name": "Write|Edit",
+        "file_pattern": ".*/content/blog/intermediate/.*\\.mdx$"
+      },
+      "command": "$HOME/dev/workspace/skills/blogger/blog-factcheck/scripts/fact_checker.py $TOOL_INPUT_path",
+      "_purpose": "Auto-run blog-factcheck on intermediate MDX edits (Phase 2B)",
+      "block_on_exit_code": 2
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": {
+        "tool_name": "Write|Edit",
+        "file_pattern": ".*/content/blog/(intermediate|published)/.*\\.mdx$"
+      },
+      "command": "$HOME/dev/workspace/skills/blogger/blog-cannibalization/scripts/cannibalization_detector.py --check $TOOL_INPUT_path",
+      "_purpose": "Auto-run blog-cannibalization on intermediate/published MDX edits (Phase 2C). HIGH severity (cosine ≥0.85) blocks save.",
+      "block_on_exit_code": 2
+    }
+  ],
+  "hooks": []
+}

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Universal project-config loader for Celavii SEO + Blog skills.
+"""Universal project-config loader for Acme SEO + Blog skills.
 
-These skills are designed to run for multiple companies — Celavii, Max-Kick,
-Line-by-Line, etc. Hardcoding `celavii.com`, `~/.config/celavii-seo/`, or
-`.styles/celavii/voice.json` would break that.
+These skills are designed to run for multiple companies — Acme, Max-Kick,
+Line-by-Line, etc. Hardcoding `acme.com`, `~/.config/acme-seo/`, or
+`.styles/acme/voice.json` would break that.
 
 Each project ships a `.seo-config.json` at its root:
 
     {
-      "slug": "celavii",
-      "domain": "celavii.com",
-      "sitemap": "https://celavii.com/blog/sitemap.xml",
+      "slug": "acme",
+      "domain": "acme.com",
+      "sitemap": "https://acme.com/blog/sitemap.xml",
       "content_dir": "content/blog",
-      "voice_path": ".styles/celavii/voice.json",
+      "voice_path": ".styles/acme/voice.json",
       "silos": ["ai-workflows", "creator-analytics", "industry", "network-intelligence"],
       "cache_dir": null,
-      "tier_1_first_party": ["celavii.com"]
+      "tier_1_first_party": ["acme.com"]
     }
 
 Discovery rules:

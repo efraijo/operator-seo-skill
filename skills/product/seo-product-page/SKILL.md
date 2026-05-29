@@ -1017,5 +1017,5 @@ else:
 
 Save all product page specs to:
 ```
-~/agent-workspace/projects/{project}/research/seo/product-page-{product-name}-{YYYY-MM-DD}.md
+${AGENT_WORKSPACE:-$HOME/.claude/workspace}/projects/{project}/research/seo/product-page-{product-name}-{YYYY-MM-DD}.md
 ```

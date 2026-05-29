@@ -32,7 +32,7 @@ Config file: `~/.config/acme-seo/google-api.json`
 
 ```json
 {
-  "service_account_path": "/Users/operator/.config/acme-seo/service-account.json",
+  "service_account_path": "~/.config/<slug>-seo/service-account.json",
   "default_property": "sc-domain:acme.com",
   "ga4_property_id": "<acme GA4 property ID>"
 }
@@ -86,12 +86,12 @@ venv/bin/python scripts/ga4_report.py acme.com --days 30
 - **§6.12 GSC URL Inspection** — always force fresh, never trust cached status
 - **§6.13 GA4 attribution** — explicitly use Data-Driven model, never default Last-Click
 - **§6.3 Raw archive accumulates** — every `gsc_query.py` run saves to
-  `~/dev/workspace/projects/acme/research/seo/raw/gsc-{property}-{ts}.json`
+  `${WORKSPACE_ROOT:-$HOME/.claude/workspace}/projects/acme/research/seo/raw/gsc-{property}-{ts}.json`
 
 ## Output Paths
 
 ```
-~/dev/workspace/projects/acme/research/seo/raw/
+${WORKSPACE_ROOT:-$HOME/.claude/workspace}/projects/acme/research/seo/raw/
 ├── gsc-acme-{YYYY-MM-DD}.json
 ├── inspect-{slug}-{YYYY-MM-DD}.json
 ├── crux-acme-{YYYY-MM-DD}.json

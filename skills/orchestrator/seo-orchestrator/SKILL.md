@@ -430,7 +430,7 @@ This self-check is not optional. An incomplete report is worse than no report.
 All SEO findings MUST be saved to disk before reporting back:
 
 ```
-~/agent-workspace/projects/{project}/research/seo/{topic}-{YYYY-MM-DD}.md
+${AGENT_WORKSPACE:-$HOME/.claude/workspace}/projects/{project}/research/seo/{topic}-{YYYY-MM-DD}.md
 ```
 
 Follow the TOOLS.md file format: Summary → Findings → Recommendations.

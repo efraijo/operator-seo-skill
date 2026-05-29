@@ -29,7 +29,7 @@ This skill orchestrates the full pipeline: data collection → competitive analy
 ### Plan File Location
 
 ```
-~/agent-workspace/projects/{project}/deliverables/seo-report/plan.md
+${AGENT_WORKSPACE:-$HOME/.claude/workspace}/projects/{project}/deliverables/seo-report/plan.md
 ```
 
 ### Plan Format
@@ -421,7 +421,7 @@ Read skills/reporting/seo-report-generator/SKILL.md (Phase 3 section).
 
 Create a client-facing SEO audit report as a Next.js application.
 
-Project location: ~/agent-workspace/projects/{project}/deliverables/seo-report/
+Project location: ${AGENT_WORKSPACE:-$HOME/.claude/workspace}/projects/{project}/deliverables/seo-report/
 
 TEMPLATE: Copy the structure from projects/acme/deliverables/seo-report/ but DO NOT copy the data.
 The Acme report is the gold standard for layout, styling, and structure.
@@ -484,7 +484,7 @@ This phase implements the mandatory critic feedback loop. The quality-critic rev
 
 Before spawning the critic, ensure the report is running:
 ```bash
-cd ~/agent-workspace/projects/{project}/deliverables/seo-report && npm run dev
+cd ${AGENT_WORKSPACE:-$HOME/.claude/workspace}/projects/{project}/deliverables/seo-report && npm run dev
 ```
 
 ### Step 4b: Spawn Quality Critic
@@ -550,7 +550,7 @@ INSTRUCTIONS:
 5. For each fix, verify the change doesn't break adjacent content
 
 After fixing, start the dev server and verify clean compilation:
-cd ~/agent-workspace/projects/{project}/deliverables/seo-report && npm run dev
+cd ${AGENT_WORKSPACE:-$HOME/.claude/workspace}/projects/{project}/deliverables/seo-report && npm run dev
 
 Save a brief fix log to: projects/{project}/research/seo/report-fixes-{date}.md
 Format:
