@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "ahrefs": {
+      "type": "http",
+      "url": "https://api.ahrefs.com/mcp/mcp"
+    },
+    "semrush": {
+      "type": "http",
+      "url": "https://mcp.semrush.com/mcp"
+    },
+    "pagespeed": {
+      "type": "http",
+      "url": "https://mcp.googleapis.com/pagespeed"
+    },
+    "searchconsole": {
+      "type": "http",
+      "url": "https://mcp.googleapis.com/searchconsole"
+    },
+    "similarweb": {
+      "type": "http",
+      "url": "https://mcp.similarweb.com"
+    }
+  }
+}

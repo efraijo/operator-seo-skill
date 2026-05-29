@@ -1,0 +1,17 @@
+{
+  "slug": "acme",
+  "domain": "acme.com",
+  "sitemap": "https://acme.com/sitemap.xml",
+  "content_dir": "content/blog",
+  "voice_path": ".styles/acme/voice.json",
+  "silos": [
+    "product",
+    "company",
+    "guides",
+    "industry"
+  ],
+  "cache_dir": null,
+  "tier_1_first_party": [
+    "acme.com"
+  ]
+}

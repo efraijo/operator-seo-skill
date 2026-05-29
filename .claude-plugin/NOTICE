@@ -1,0 +1,35 @@
+operator-seo-skill
+==================
+
+Copyright 2026 Elioth Fraijó
+Licensed under MIT License.
+
+This skill pack contains code vendored from third-party MIT-licensed projects.
+
+Vendored components
+-------------------
+
+1. claude-seo by AgriciDaniel
+   https://github.com/AgriciDaniel/claude-seo
+   License: MIT (see LICENSE.txt files in skills/seo/seo-google/)
+
+   Vendored on 2026-04-27 from commit a0561b2:
+   - scripts/google_auth.py        — Service account / OAuth credential helper
+   - scripts/gsc_query.py          — Search Console search analytics
+   - scripts/gsc_inspect.py        — URL Inspection API
+   - scripts/indexing_notify.py    — Indexing API v3 batch submitter
+   - scripts/crux_history.py       — 25-week CrUX field-data trends
+   - scripts/ga4_report.py         — GA4 organic traffic by landing page
+   - skills/seo-google/references/ — 10 Google API reference docs
+
+   Adapted for multi-tenant use:
+   - Config path: ~/.config/claude-seo/ → ~/.config/{slug}-seo/ (derived from .seo-config.json)
+   - Routes through operator-seo-skill plugin manifest
+
+Acknowledgements
+----------------
+
+We thank the claude-seo and claude-blog community contributors. Both upstream
+projects (https://github.com/AgriciDaniel/claude-seo and
+https://github.com/AgriciDaniel/claude-blog) are actively maintained and
+provide excellent prior art for SEO + blog automation in Claude Code.

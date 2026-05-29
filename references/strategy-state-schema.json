@@ -1,0 +1,705 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "strategy-state.schema.json",
+  "title": "SEO Strategy State File",
+  "description": "State file for /seo_strategy pipeline — enables chaining across 7 phases: Acquire → Discover → Analyze → Aggregate → Plan → Deliver → Report. Phase 3 (Aggregate) is a deterministic script. Gate A validates after aggregation. Phase 2B handles targeted remediation if Gate A fails.",
+  "type": "object",
+  "required": ["version", "domain", "project", "created", "updated", "phases"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version — always 1 for this format"
+    },
+    "domain": {
+      "type": "string",
+      "description": "Target domain (e.g. 'modash.io', 'maxkickusa.com')"
+    },
+    "project": {
+      "type": "string",
+      "description": "Project slug used in file paths (e.g. 'max-kick')"
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 datetime when state file was first created"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 datetime of last update to any phase"
+    },
+    "meta": {
+      "type": "object",
+      "description": "Metadata from the intake flow — business context, goals, and user-provided info",
+      "properties": {
+        "intake": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string",
+              "description": "Domain confirmed during intake"
+            },
+            "business_concept": {
+              "type": "string",
+              "description": "2-3 sentence business description — dissected into seed keyword themes by Phase 0"
+            },
+            "goal": {
+              "type": "string",
+              "description": "Primary goal for the SEO strategy (e.g. 'More organic traffic', 'Rank for specific keywords')"
+            },
+            "goal_keywords": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Specific keywords the user wants to rank for (if goal is keyword-focused)"
+            },
+            "competitors_provided": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Competitor domains explicitly provided by the user"
+            },
+            "competitors_mode": {
+              "type": "string",
+              "enum": ["provided", "discover", "provided+discover"],
+              "description": "How competitors were resolved: user-provided only, auto-discovered, or both"
+            },
+            "seed_keywords_provided": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Specific keywords the user wants to target (from Q5 intake)"
+            },
+            "started_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the intake flow was completed"
+            },
+            "domain_maturity": {
+              "type": "string",
+              "enum": ["greenfield", "emerging", "established"],
+              "description": "Domain maturity level — greenfield (DR 0, no content), emerging (DR 1-30, some content), established (DR 30+, existing authority). Affects Gate A thresholds: greenfield skips quick-win checks, lowers volume enrichment targets, uses 0.01 CTR estimate."
+            }
+          },
+          "required": ["domain", "started_at"]
+        }
+      }
+    },
+    "phases": {
+      "type": "object",
+      "required": ["acquire", "discover", "analyze", "aggregate", "plan", "deliver"],
+      "properties": {
+        "acquire": {
+          "$ref": "#/$defs/acquire_phase"
+        },
+        "discover": {
+          "$ref": "#/$defs/discover_phase"
+        },
+        "analyze": {
+          "$ref": "#/$defs/analyze_phase"
+        },
+        "aggregate": {
+          "$ref": "#/$defs/aggregate_phase"
+        },
+        "remediation_2b": {
+          "$ref": "#/$defs/remediation_2b_phase"
+        },
+        "plan": {
+          "$ref": "#/$defs/plan_phase"
+        },
+        "deliver": {
+          "$ref": "#/$defs/deliver_phase"
+        },
+        "report": {
+          "$ref": "#/$defs/report_phase"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "phase_status": {
+      "type": "string",
+      "enum": ["not_started", "in_progress", "complete"]
+    },
+    "acquire_phase": {
+      "type": "object",
+      "required": ["status"],
+      "description": "Phase 0: Data Acquisition — concept dissection, competitor resolution, massive keyword expansion (100-200 keywords)",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "seed_themes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "5-10 seed keyword themes extracted from business concept"
+        },
+        "competitors_resolved": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Final list of all competitor domains (provided + discovered)"
+        },
+        "competitors_source": {
+          "type": "string",
+          "description": "How competitors were resolved (e.g. 'provided+ahrefs_discovery')"
+        },
+        "keyword_arsenal_file": {
+          "type": "string",
+          "description": "Path to keyword-arsenal-{date}.json with 100-200 validated keywords"
+        },
+        "keyword_count": {
+          "type": "integer",
+          "description": "Total unique keywords in arsenal"
+        },
+        "keyword_sources": {
+          "type": "object",
+          "properties": {
+            "concept_seeds": { "type": "integer" },
+            "brave_serp": { "type": "integer" },
+            "ahrefs_keyword_ideas": { "type": "integer" },
+            "autocomplete": { "type": "integer" },
+            "user_provided": { "type": "integer" }
+          },
+          "description": "Count of keywords from each source"
+        },
+        "raw_files": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Paths to raw/ timestamped output files from this phase"
+        },
+        "tools_used": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "discover_phase": {
+      "type": "object",
+      "required": ["status"],
+      "description": "Phase 1: Site baseline — audit, crawl, technical health + competitor authority profiling",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "baseline": {
+          "type": "object",
+          "properties": {
+            "indexed_pages": { "type": "integer", "description": "Pages found via site: search" },
+            "estimated_traffic": { "type": "integer", "description": "Monthly organic traffic from Ahrefs" },
+            "domain_rating": { "type": "number", "description": "Ahrefs DR (0-100)" },
+            "authority_score": { "type": "number", "description": "Semrush Authority Score" },
+            "backlinks": { "type": "integer", "description": "Total backlinks from Ahrefs" },
+            "referring_domains": { "type": "integer", "description": "Unique referring domains" },
+            "lighthouse_scores": {
+              "type": "object",
+              "properties": {
+                "seo": { "type": "number" },
+                "performance": { "type": "number" },
+                "accessibility": { "type": "number" },
+                "best_practices": { "type": "number" }
+              }
+            },
+            "lighthouse_mobile_scores": {
+              "type": "object",
+              "description": "Lighthouse scores for mobile strategy",
+              "properties": {
+                "seo": { "type": "number" },
+                "performance": { "type": "number" },
+                "accessibility": { "type": "number" },
+                "best_practices": { "type": "number" }
+              }
+            },
+            "core_web_vitals": {
+              "type": "object",
+              "description": "Core Web Vitals from Lighthouse — LCP, CLS, TBT, SI",
+              "properties": {
+                "lcp": { "type": "string", "description": "Largest Contentful Paint (target < 2.5s)" },
+                "cls": { "type": "string", "description": "Cumulative Layout Shift (target < 0.1)" },
+                "tbt": { "type": "string", "description": "Total Blocking Time (target < 200ms)" },
+                "si": { "type": "string", "description": "Speed Index (target < 3.4s)" }
+              }
+            },
+            "platform": {
+              "type": "string",
+              "enum": ["shopify", "wordpress", "nextjs", "wix", "squarespace", "custom", "unknown"],
+              "description": "Detected site platform — affects technical fix recommendations"
+            },
+            "security_headers": {
+              "type": "object",
+              "description": "5-point security header check from curl -sI",
+              "properties": {
+                "hsts": { "type": "boolean" },
+                "csp": { "type": "boolean" },
+                "x_frame_options": { "type": "boolean" },
+                "x_content_type_options": { "type": "boolean" },
+                "referrer_policy": { "type": "boolean" }
+              }
+            },
+            "llms_txt": {
+              "type": "boolean",
+              "description": "Whether /llms.txt exists for AI search guidance"
+            },
+            "broken_links": { "type": "integer", "description": "Count of broken internal links" },
+            "sitemap_pages": { "type": "integer", "description": "Pages in sitemap.xml" },
+            "crawled_pages": { "type": "integer", "description": "Pages found by SEO crawl" },
+            "existing_h1s": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "All H1s on site — used for cannibalization checking"
+            },
+            "existing_titles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "All page titles — used for cannibalization checking"
+            },
+            "existing_metas": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "All meta descriptions — used for cannibalization checking"
+            },
+            "schema_types": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "JSON-LD schema types found on site"
+            },
+            "technical_issues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "issue": { "type": "string" },
+                  "severity": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+                  "page": { "type": "string" },
+                  "fix": { "type": "string" }
+                },
+                "required": ["issue", "severity"]
+              }
+            }
+          }
+        },
+        "competitor_authority": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "dr": { "type": "number" },
+              "traffic": { "type": "integer" },
+              "as": { "type": "number" },
+              "raw_file": { "type": "string" }
+            }
+          },
+          "description": "Authority metrics for each competitor, keyed by domain. raw_file points to timestamped raw/ output."
+        },
+        "raw_files": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Paths to raw/ timestamped output files from this phase"
+        },
+        "tools_used": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of tools/scripts that ran in this phase"
+        }
+      }
+    },
+    "analyze_phase": {
+      "type": "object",
+      "required": ["status"],
+      "description": "Phase 2: Deep analysis against full keyword arsenal + all competitors",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "keyword_arsenal_file": {
+          "type": "string",
+          "description": "Path to enriched keyword-arsenal-{date}.json (updated with real volume/KD data)"
+        },
+        "enriched_keyword_count": {
+          "type": "integer",
+          "description": "Total keywords in enriched arsenal"
+        },
+        "keywords_with_volume": {
+          "type": "integer",
+          "description": "Count of keywords with actual volume data (not null)"
+        },
+        "keywords_with_kd": {
+          "type": "integer",
+          "description": "Count of keywords with actual KD data"
+        },
+        "quick_wins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "keyword": { "type": "string" },
+              "position": { "type": "integer" },
+              "volume": { "type": "integer" },
+              "traffic": { "type": "integer" },
+              "action": { "type": "string" }
+            },
+            "required": ["keyword", "position"]
+          },
+          "description": "Keywords at positions 11-30 — minimal effort to push to page 1"
+        },
+        "low_hanging_fruit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "keyword": { "type": "string" },
+              "volume": { "type": "integer" },
+              "kd": { "type": "integer" },
+              "difficulty_label": { "type": "string" },
+              "topic_cluster": { "type": "string" }
+            },
+            "required": ["keyword"]
+          },
+          "description": "KD < 30, Volume > 100 — easy to rank for"
+        },
+        "content_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "keyword": { "type": "string" },
+              "volume": { "type": "integer" },
+              "kd": { "type": "integer" },
+              "competitor": { "type": "string" },
+              "competitor_position": { "type": "integer" }
+            },
+            "required": ["keyword", "competitor"]
+          },
+          "description": "Keywords competitors rank for that we don't"
+        },
+        "serp_features": {
+          "type": "object",
+          "properties": {
+            "featured_snippets": { "type": "integer" },
+            "paa_questions": { "type": "integer" },
+            "knowledge_panels": { "type": "integer" }
+          },
+          "description": "SERP feature counts from top-10 keyword analysis"
+        },
+        "competitor_keyword_overlap": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "shared": { "type": "integer" },
+              "unique_to_them": { "type": "integer" },
+              "raw_file": { "type": "string" }
+            }
+          },
+          "description": "Keyword overlap per competitor — shared keywords vs unique to them. raw_file points to timestamped output."
+        },
+        "keyword_landscape": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cat": { "type": "string", "description": "Category name (e.g. 'Instagram Analytics')" },
+              "count": { "type": "integer", "description": "Number of keywords in this category" },
+              "vol": { "type": "integer", "description": "Total monthly search volume" },
+              "kd": { "type": "number", "description": "Average keyword difficulty" },
+              "opp": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"], "description": "Opportunity rating" }
+            },
+            "required": ["cat", "count", "vol"]
+          },
+          "description": "Market keyword landscape grouped by category — feeds Page 3 landscape cards"
+        },
+        "keyword_dominance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kw": { "type": "string", "description": "Target keyword" },
+              "vol": { "type": "integer" },
+              "kd": { "type": "integer" },
+              "owners": {
+                "type": "object",
+                "additionalProperties": { "type": "string" },
+                "description": "Map of competitor name → estimated SERP position (e.g. '1-3', '5-10', '—')"
+              },
+              "acme": { "type": "string", "description": "Strategic play for this keyword" }
+            },
+            "required": ["kw", "owners"]
+          },
+          "description": "Keyword-centric dominance matrix — agent builds from Ahrefs/SERP data in Phase 2. Feeds Page 3 dominance matrix."
+        },
+        "competitor_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "comp": { "type": "string", "description": "Competitor name" },
+              "gap": { "type": "string", "description": "Description of content gap / weakness" }
+            },
+            "required": ["comp", "gap"]
+          },
+          "description": "Per-competitor content gaps — opportunities for the client. Feeds Page 3 gap cards."
+        },
+        "trend_signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "keyword": { "type": "string" },
+              "trend": { "type": "string", "enum": ["rising", "stable", "falling"] },
+              "change_pct": { "type": "number" },
+              "rising_queries": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": ["keyword", "trend"]
+          },
+          "description": "Google Trends signals for top keywords"
+        },
+        "raw_files": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Paths to raw/ timestamped output files from this phase"
+        },
+        "tools_used": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "aggregate_phase": {
+      "type": "object",
+      "required": ["status"],
+      "description": "Phase 3: Deterministic aggregation — seo-aggregate.py consolidates all raw JSON into scored, themed, ranked report. No LLM computation.",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "script": {
+          "type": "string",
+          "const": "seo-aggregate.py",
+          "description": "Deterministic script that produces the aggregate report"
+        },
+        "aggregate_json": {
+          "type": "string",
+          "description": "Path to seo-aggregate-{date}.json — full structured data"
+        },
+        "aggregate_md": {
+          "type": "string",
+          "description": "Path to seo-aggregate-{date}.md — human-readable summary for LLM consumption"
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "total_keywords": { "type": "integer" },
+            "keywords_with_volume": { "type": "integer" },
+            "low_kd": { "type": "integer" },
+            "discoverable_volume": { "type": "integer" },
+            "differentiator_keywords": { "type": "integer" },
+            "content_gaps": { "type": "integer" },
+            "themes": { "type": "integer" },
+            "raw_files_processed": { "type": "integer" }
+          },
+          "description": "Key metrics from the aggregate report"
+        }
+      }
+    },
+    "remediation_2b_phase": {
+      "type": "object",
+      "description": "Phase 2B: Targeted remediation — runs only specific scripts identified by Gate A critic, then re-aggregates. Only present if Gate A failed.",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "iteration": {
+          "type": "integer",
+          "description": "Which remediation iteration (1 or 2, max 2)"
+        },
+        "scripts_run": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Exact script commands run during remediation"
+        },
+        "raw_files_added": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "New raw files added to raw/ by remediation scripts"
+        },
+        "gate_a_review_file": {
+          "type": "string",
+          "description": "Path to the Gate A review that triggered this remediation"
+        }
+      }
+    },
+    "plan_phase": {
+      "type": "object",
+      "required": ["status"],
+      "description": "Phase 4: Content planning + technical fixes",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "clusters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "theme": { "type": "string" },
+              "pillar_page": { "type": "string" },
+              "articles": { "type": "integer" },
+              "total_volume": { "type": "integer" },
+              "cluster_plan_file": { "type": "string" }
+            },
+            "required": ["theme", "articles"]
+          }
+        },
+        "content_briefs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rank": { "type": "integer" },
+              "h1": { "type": "string" },
+              "url_slug": { "type": "string" },
+              "target_keyword": { "type": "string" },
+              "volume": { "type": "integer" },
+              "kd": { "type": "integer" },
+              "word_count": { "type": "integer" },
+              "meta_description": { "type": "string" }
+            },
+            "required": ["h1", "target_keyword"]
+          },
+          "description": "Top 10-20 content briefs ready to write (SOP-compliant, unique H1/meta)"
+        },
+        "publication_calendar": {
+          "type": "object",
+          "properties": {
+            "months": { "type": "integer" },
+            "total_articles": { "type": "integer" },
+            "articles_per_week": { "type": "number" }
+          }
+        },
+        "technical_fixes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "issue": { "type": "string" },
+              "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+              "effort": { "type": "string" },
+              "page": { "type": "string" }
+            },
+            "required": ["issue", "priority"]
+          }
+        },
+        "cannibalization_check": {
+          "type": "object",
+          "properties": {
+            "all_h1s_unique": { "type": "boolean" },
+            "all_metas_unique": { "type": "boolean" },
+            "no_keyword_overlap": { "type": "boolean" },
+            "conflicts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "new_article": { "type": "string" },
+                  "existing_page": { "type": "string" },
+                  "conflict_type": { "type": "string" }
+                }
+              }
+            }
+          },
+          "description": "Cross-check planned articles vs existing site pages"
+        },
+        "tools_used": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "output_files": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "deliver_phase": {
+      "type": "object",
+      "required": ["status"],
+      "description": "Phase 5: Generate deliverables enriched with page-level specs from 16-step Product Page SOP",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "deliverables": {
+          "type": "object",
+          "properties": {
+            "strategy_pdf": { "type": ["string", "null"], "description": "Path to generated strategy PDF" },
+            "content_briefs": { "type": ["string", "null"], "description": "Path to content briefs file (enriched with LLM + FAQ + image + schema specs)" },
+            "technical_checklist": { "type": ["string", "null"], "description": "Path to technical fixes checklist (includes security headers, CWV, E-E-A-T, GEO)" },
+            "page_specs": { "type": ["string", "null"], "description": "Path to page-level 16-step SOP implementation specs" },
+            "keyword_opportunities_report": { "type": ["string", "null"], "description": "Path to keyword opportunities markdown" }
+          }
+        },
+        "eeat_evaluation": {
+          "type": "object",
+          "description": "E-E-A-T / YMYL evaluation from eeat-framework.md",
+          "properties": {
+            "ymyl_category": { "type": "boolean", "description": "Whether domain is in a YMYL category" },
+            "scores": {
+              "type": "object",
+              "properties": {
+                "experience": { "type": "number" },
+                "expertise": { "type": "number" },
+                "authoritativeness": { "type": "number" },
+                "trustworthiness": { "type": "number" }
+              }
+            },
+            "overall_score": { "type": "number" },
+            "tier": { "type": "string", "enum": ["critical", "major", "moderate", "minor", "maintenance"] },
+            "missing_signals": { "type": "array", "items": { "type": "string" } },
+            "recommendations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "geo_readiness": {
+          "type": "object",
+          "description": "GEO (Generative Engine Optimization) readiness assessment",
+          "properties": {
+            "llms_txt": { "type": "boolean" },
+            "ai_crawler_access": {
+              "type": "object",
+              "properties": {
+                "gptbot": { "type": "string", "enum": ["allowed", "blocked", "unknown"] },
+                "claudebot": { "type": "string", "enum": ["allowed", "blocked", "unknown"] },
+                "google_extended": { "type": "string", "enum": ["allowed", "blocked", "unknown"] }
+              }
+            },
+            "citability_score": { "type": "number", "description": "0-100 score for AI citability" },
+            "brand_mention_visibility": { "type": "string", "enum": ["high", "medium", "low", "none"] },
+            "recommendations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "revenue_projection": {
+          "type": "object",
+          "properties": {
+            "total_monthly_traffic": { "type": "integer" },
+            "cvr": { "type": "number", "description": "Conversion rate as decimal (e.g. 0.025)" },
+            "aov": { "type": "number", "description": "Average order value in USD" },
+            "projected_monthly_revenue": { "type": "number" }
+          }
+        }
+      }
+    },
+    "report_phase": {
+      "type": "object",
+      "required": ["status"],
+      "description": "Phase 6: Generate print-ready PDF strategy report from golden-example template",
+      "properties": {
+        "status": { "$ref": "#/$defs/phase_status" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "report_project": {
+          "type": "string",
+          "description": "Path to the generated Next.js report project directory"
+        },
+        "pages": {
+          "type": "integer",
+          "default": 9,
+          "description": "Number of pages in the generated report"
+        },
+        "deployed_url": {
+          "type": ["string", "null"],
+          "description": "Deployed URL if the report was deployed via deploy_web_app"
+        }
+      }
+    }
+  }
+}

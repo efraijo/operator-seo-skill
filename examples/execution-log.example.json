@@ -1,0 +1,39 @@
+{
+  "$comment": "Sample audit execution log — conforms to references/execution-log-schema.md. Captures every tool invocation during a deep-audit run for replayability and audit-trail purposes.",
+  "run_id": "audit-acme.com-2026-05-04-09-12-33",
+  "command": "/deep-audit",
+  "target": "acme.com",
+  "started_at": "2026-05-04T09:12:33Z",
+  "completed_at": "2026-05-04T09:38:47Z",
+  "duration_seconds": 1574,
+  "orchestrator": {
+    "skill": "seo-orchestrator",
+    "routed_to": ["seo-page", "seo-technical", "seo-schema", "seo-sitemap", "seo-content", "seo-images", "seo-hreflang", "speed-check", "seo-google", "competitor-seo", "seo-drift"],
+    "tool_calls_required_minimum": 11,
+    "tool_calls_actual": 14,
+    "constitutional_check": "passed"
+  },
+  "tool_invocations": [
+    { "seq": 1,  "tool": "firecrawl",          "target": "https://acme.com/",                "status": "ok", "duration_ms": 2104, "output_path": "raw/firecrawl-homepage.json" },
+    { "seq": 2,  "tool": "lighthouse",         "target": "https://acme.com/",                "status": "ok", "duration_ms": 18432, "output_path": "raw/lighthouse-homepage.json", "scores": { "performance": 67, "seo": 92, "accessibility": 88, "best_practices": 100 } },
+    { "seq": 3,  "tool": "pagespeed-api",      "target": "https://acme.com/",                "status": "ok", "duration_ms": 4218, "output_path": "raw/pagespeed-homepage.json" },
+    { "seq": 4,  "tool": "crux-history",       "target": "acme.com",                         "status": "ok", "duration_ms": 891, "output_path": "raw/crux-25w.json" },
+    { "seq": 5,  "tool": "gsc-query",          "target": "sc-domain:acme.com",               "status": "ok", "duration_ms": 1422, "output_path": "raw/gsc-90d.json", "rows": 1842 },
+    { "seq": 6,  "tool": "gsc-inspect",        "target": "https://acme.com/products/bench",  "status": "ok", "duration_ms": 612,  "output_path": "raw/gsc-inspect-bench.json" },
+    { "seq": 7,  "tool": "sitemap-gen",        "target": "https://acme.com/sitemap.xml",     "status": "ok", "duration_ms": 3201, "output_path": "raw/sitemap-parsed.json", "urls_found": 287 },
+    { "seq": 8,  "tool": "schema-validator",   "target": "https://acme.com/",                "status": "ok", "duration_ms": 1812, "output_path": "raw/schema-homepage.json" },
+    { "seq": 9,  "tool": "broken-link-checker","target": "https://acme.com/",                "status": "ok", "duration_ms": 42118, "output_path": "raw/broken-links.json", "broken_count": 7 },
+    { "seq": 10, "tool": "apify-ahrefs",       "target": "acme.com",                         "status": "ok", "duration_ms": 38104, "output_path": "raw/ahrefs.json", "preset": "authority" },
+    { "seq": 11, "tool": "apify-semrush",      "target": "acme.com",                         "status": "ok", "duration_ms": 31402, "output_path": "raw/semrush.json" },
+    { "seq": 12, "tool": "apify-serp",         "target": "modular workbench",                "status": "ok", "duration_ms": 9214, "output_path": "raw/serp-modular-workbench.json" },
+    { "seq": 13, "tool": "extract-headings",   "target": "raw/firecrawl-homepage.json",      "status": "ok", "duration_ms": 84, "output_path": "raw/headings-homepage.json" },
+    { "seq": 14, "tool": "drift-compare",      "target": "acme.com (vs baseline 2026-04-15)","status": "ok", "duration_ms": 2418, "output_path": "raw/drift-2026-05-04.json", "alerts": 3 }
+  ],
+  "findings_summary": {
+    "high": 2,
+    "medium": 5,
+    "low": 11,
+    "info": 23
+  },
+  "report_path": "deliverables/audit/acme-2026-05-04.md"
+}

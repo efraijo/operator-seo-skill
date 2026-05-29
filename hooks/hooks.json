@@ -1,0 +1,41 @@
+{
+  "_comment": "Claude Code hooks for operator-seo-skill. Copy this file (or merge with existing hooks) into ~/.claude/hooks/seo.json to activate. Hooks run as the user — they have full filesystem access — so review before installing.",
+  "_skill_root_env": "SEO_SKILL_ROOT defaults to ~/.claude/skills/seo. Override by exporting SEO_SKILL_ROOT before launching Claude Code.",
+  "hooks": [
+    {
+      "event": "PostToolUse",
+      "_description": "Auto-capture a drift baseline whenever a published blog post is touched by a publish command. Implements constitution Article 14 (drift baselines on canonical URLs only) by running drift_baseline.py against the active project's .seo-config.json.",
+      "matcher": {
+        "tool_name": "Bash",
+        "command_pattern": ".*content/blog/published/.*publish.*"
+      },
+      "command": "${SEO_SKILL_ROOT:-$HOME/.claude/skills/seo}/scripts/venv/bin/python ${SEO_SKILL_ROOT:-$HOME/.claude/skills/seo}/scripts/drift_baseline.py --auto",
+      "timeout_seconds": 60,
+      "on_failure": "warn"
+    },
+    {
+      "event": "PostToolUse",
+      "_description": "After any Write to a *.tsx file under templates/, validate the report scaffold still renders. Catches accidental breakage of the strategy-report golden-example.",
+      "matcher": {
+        "tool_name": "Write",
+        "file_pattern": ".*templates/.*\\.tsx$"
+      },
+      "command": "${SEO_SKILL_ROOT:-$HOME/.claude/skills/seo}/scripts/validate-proposal.sh \"$CLAUDE_HOOK_FILE_PATH\"",
+      "timeout_seconds": 30,
+      "on_failure": "warn"
+    }
+  ],
+  "_disabled_hooks": [
+    {
+      "_why_disabled": "Opt-in only. Runs Lighthouse on every Bash command matching a deploy pattern — useful for CD pipelines but noisy locally. Uncomment by moving into the 'hooks' array.",
+      "event": "PostToolUse",
+      "matcher": {
+        "tool_name": "Bash",
+        "command_pattern": ".*(vercel deploy|netlify deploy|next build).*"
+      },
+      "command": "${SEO_SKILL_ROOT:-$HOME/.claude/skills/seo}/scripts/run-lighthouse.sh --auto",
+      "timeout_seconds": 120,
+      "on_failure": "warn"
+    }
+  ]
+}

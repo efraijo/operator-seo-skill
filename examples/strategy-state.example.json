@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "domain": "acme.com",
+  "project": "acme",
+  "created": "2026-05-01T14:22:00Z",
+  "updated": "2026-05-01T18:45:12Z",
+  "meta": {
+    "intake": {
+      "domain": "acme.com",
+      "business_concept": "Acme sells modular workshop tools for makers and small fabrication shops. Direct-to-consumer, no retail presence. Differentiates on lifetime warranty + open-source schematics.",
+      "goal": "Grow non-branded organic traffic from 12K to 40K monthly clicks within 6 months",
+      "goal_keywords": ["modular workbench", "maker tools", "small shop fabrication"],
+      "competitors_provided": ["rockler.com", "leevalley.com", "harveyswoodworks.com"],
+      "competitors_mode": "provided+discover",
+      "seed_keywords_provided": ["workbench", "shop tools", "modular fixtures"],
+      "started_at": "2026-05-01T14:22:00Z",
+      "domain_maturity": "emerging"
+    }
+  },
+  "phases": {
+    "phase_0_intake": {
+      "status": "complete",
+      "completed_at": "2026-05-01T14:35:00Z",
+      "outputs": {
+        "seed_themes": ["modular workbench", "maker tools", "shop layout", "lifetime tool warranty"],
+        "competitor_set": ["rockler.com", "leevalley.com", "harveyswoodworks.com", "garagejournal.com", "fineWoodworking.com"]
+      }
+    },
+    "phase_1_collection": {
+      "status": "complete",
+      "completed_at": "2026-05-01T15:48:00Z",
+      "raw_files": [
+        { "source": "apify-ahrefs", "path": "raw/ahrefs-acme.com-2026-05-01.json", "size_bytes": 2418932 },
+        { "source": "apify-semrush", "path": "raw/semrush-acme.com-2026-05-01.json", "size_bytes": 1893421 },
+        { "source": "apify-ubersuggest", "path": "raw/ubersuggest-acme.com-2026-05-01.json", "size_bytes": 412009 },
+        { "source": "gsc-query", "path": "raw/gsc-acme.com-90d.json", "size_bytes": 891204 },
+        { "source": "crux-history", "path": "raw/crux-acme.com-25w.json", "size_bytes": 184221 },
+        { "source": "firecrawl-homepage", "path": "raw/firecrawl-acme.com.json", "size_bytes": 78421 },
+        { "source": "apify-serp-modular-workbench", "path": "raw/serp-modular-workbench.json", "size_bytes": 142031 }
+      ],
+      "tool_call_count": 11,
+      "constitutional_check": "passed — 11 tools meet deep-audit minimum"
+    },
+    "phase_2_aggregate": {
+      "status": "complete",
+      "completed_at": "2026-05-01T15:51:00Z",
+      "deterministic": true,
+      "_constitution_article_2": "Aggregate is deterministic Python (seo-aggregate.py), no LLM invocation",
+      "outputs": {
+        "aggregated_file": "aggregated/acme.com-2026-05-01.json",
+        "total_keywords": 14921,
+        "total_backlinks": 3104,
+        "total_pages_indexed": 287,
+        "domain_rating": 18,
+        "organic_traffic_monthly": 12483
+      }
+    },
+    "phase_3_classify": {
+      "status": "complete",
+      "completed_at": "2026-05-01T16:02:00Z",
+      "outputs": {
+        "page_taxonomy": {
+          "homepage": 1,
+          "product": 24,
+          "category": 8,
+          "blog": 142,
+          "tutorial": 38,
+          "comparison": 12,
+          "doc": 62
+        },
+        "content_silos": ["product", "tutorials", "shop-layout", "warranty"]
+      }
+    },
+    "phase_4_diagnose": {
+      "status": "complete",
+      "completed_at": "2026-05-01T16:31:00Z",
+      "generator_model": "claude-sonnet-4-6",
+      "findings": [
+        { "severity": "high", "issue": "Cannibalization between /blog/modular-bench-setup and /tutorials/modular-bench-build (cosine 0.89)", "evidence": "phase_2.aggregated_file:l412" },
+        { "severity": "high", "issue": "Product pages average 287 words — below 600 floor in quality-gates.md", "evidence": "phase_3.page_taxonomy.product" },
+        { "severity": "medium", "issue": "No FAQ schema on 22 of 24 product pages", "evidence": "raw/firecrawl-acme.com.json" },
+        { "severity": "medium", "issue": "CrUX shows LCP at 3.4s on mobile — above 2.5s target", "evidence": "raw/crux-acme.com-25w.json" }
+      ]
+    },
+    "phase_5_plan": {
+      "status": "complete",
+      "completed_at": "2026-05-01T17:14:00Z",
+      "generator_model": "claude-sonnet-4-6",
+      "roadmap": [
+        { "priority": 1, "title": "Consolidate cannibalized bench tutorials into single hub page", "effort_days": 2, "projected_uplift_monthly_clicks": 1800 },
+        { "priority": 2, "title": "Expand 24 product pages to 600+ words with FAQ schema", "effort_days": 7, "projected_uplift_monthly_clicks": 5400 },
+        { "priority": 3, "title": "Build /shop-layout/ silo (12 articles, 3 cornerstone pages)", "effort_days": 14, "projected_uplift_monthly_clicks": 9200 },
+        { "priority": 4, "title": "Fix LCP via image lazy-load + CDN tier upgrade", "effort_days": 1, "projected_uplift_monthly_clicks": 1100 }
+      ],
+      "total_projected_uplift_6mo": 28500
+    },
+    "phase_6_critic": {
+      "status": "complete",
+      "completed_at": "2026-05-01T17:42:00Z",
+      "_constitution_article_8": "Critic model MUST differ from generator. Generator: claude-sonnet-4-6. Critic: claude-opus-4-7",
+      "critic_model": "claude-opus-4-7",
+      "verdict": "approved-with-revisions",
+      "revisions": [
+        "Phase 5 priority 3 effort underestimated — 12 articles + 3 cornerstones is 21 days minimum, not 14",
+        "Phase 4 cannibalization finding only cites cosine — add intent classification (informational vs transactional) before consolidating"
+      ],
+      "approved_for_phase_7": true
+    },
+    "phase_7_report": {
+      "status": "complete",
+      "completed_at": "2026-05-01T18:45:12Z",
+      "outputs": {
+        "report_path": "deliverables/seo-report/acme-2026-05-01.pdf",
+        "pages": 9,
+        "template_used": "templates/strategy-report/"
+      }
+    }
+  }
+}
