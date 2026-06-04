@@ -1,7 +1,7 @@
 {
   "name": "operator-seo-skill",
   "version": "0.1.0",
-  "description": "Operator Mode SEO skill pack — 36 sub-skills covering Apify-backed competitive intelligence (Ahrefs, Semrush, Moz, Ubersuggest, Trends), revenue-projected keyword opportunities, deep-audit pipeline, product-page SEO suite, content cluster planning, AI search (GEO) optimization, and Google APIs (Search Console, Indexing API, CrUX, GA4). Constitution + quality-gate governance, SQLite-backed drift monitoring, multi-tenant via per-project .seo-config.json. Layers community-vendored Google API capabilities (from claude-seo MIT) on top of Apify-heavy competitive analysis.",
+  "description": "Operator Mode SEO + content skill pack — 51 sub-skills covering Apify-backed competitive intelligence (Ahrefs, Semrush, Moz, Ubersuggest, Trends), revenue-projected keyword opportunities, deep-audit pipeline, product-page SEO suite, content cluster planning, AI search (GEO) optimization, and Google APIs (Search Console, Indexing API, CrUX, GA4) — plus the blog/content pipeline: outline → draft → factcheck → finalize, podcast-style audio (Gemini Flash TTS or MiniMax via Replicate), and publication audits. Constitution + quality-gate governance, SQLite-backed drift monitoring, multi-tenant via per-project .seo-config.json. Layers community-vendored Google API capabilities (from claude-seo MIT) on top of Apify-heavy competitive analysis.",
   "author": {
     "name": "Elioth Fraijó",
     "url": "https://github.com/clawdwork"

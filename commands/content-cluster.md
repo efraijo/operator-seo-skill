@@ -17,8 +17,8 @@ If the first argument is `help`, print this block verbatim and stop:
 USAGE:  /content-cluster <domain> "<primary topic>" [product-url]
 
 INPUTS:
-  domain        (required)  Target website (e.g. maxkickusa.com)
-  topic         (required)  Primary topic in quotes (e.g. "nicotine pouches")
+  domain        (required)  Target website (e.g. acme.com)
+  topic         (required)  Primary topic in quotes (e.g. "modular workbench")
   product-url   (optional)  Product page to link into the silo
   competitors   (optional)  Competitor domains (auto-discovered if omitted)
 
@@ -46,7 +46,7 @@ TIME:   ~15-25 minutes (fully autonomous)
 COST:   ~$0.75 (3-4 Apify calls)
 
 EXAMPLES:
-  /content-cluster maxkickusa.com "nicotine pouches"
+  /content-cluster acme.com "modular workbench"
   /content-cluster acme.com "instagram analytics" /features/analytics
 ```
 
@@ -77,7 +77,7 @@ What domain should I plan a content cluster for? (e.g. acme.com)
 
 **Q2:**
 ```
-What's the primary topic for this cluster? (e.g. "nicotine pouches", "instagram analytics", "creator marketing")
+What's the primary topic for this cluster? (e.g. "modular workbench", "instagram analytics", "creator marketing")
 ```
 
 **Q3 (optional):**
@@ -98,10 +98,10 @@ If domain and topic were provided as arguments, skip the questions and start imm
 
 | Input | Required | Default | Example |
 |-------|----------|---------|---------|
-| Domain | Yes | — | `maxkickusa.com` |
-| Primary topic | Yes | — | `"nicotine pouches"` |
+| Domain | Yes | — | `acme.com` |
+| Primary topic | Yes | — | `"modular workbench"` |
 | Product page URL | No | Infer from domain | `/products/nicotine-pouches` |
-| Competitors | No | Auto-discover | `zyn.com rogue-nicotine.com` |
+| Competitors | No | Auto-discover | `rockler.com leevalley.com` |
 
 ## Process
 

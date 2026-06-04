@@ -33,7 +33,7 @@ TIME:   ~10-15 minutes
 COST:   ~$0.50 (1-2 Apify calls + free tools)
 
 EXAMPLES:
-  /product-page-audit https://maxkickusa.com/products/zyn-cool-mint
+  /product-page-audit https://acme.com/products/modular-workbench-starter
   /product-page-audit https://example.com/products/widget-pro
 ```
 
@@ -48,7 +48,7 @@ User runs `/product-page-audit {url}` or asks for "audit this product page", "pr
 If invoked with **no URL argument**, ask before starting:
 
 ```
-What product page URL should I audit? (e.g. https://maxkickusa.com/products/zyn-cool-mint)
+What product page URL should I audit? (e.g. https://acme.com/products/modular-workbench-starter)
 ```
 
 Then confirm and start:
@@ -62,8 +62,8 @@ If the URL was provided as an argument, skip the question and start immediately.
 
 | Input | Required | Default | Example |
 |-------|----------|---------|---------|
-| URL | Yes | — | `https://maxkickusa.com/products/nicotine-pouches` |
-| Primary keyword | No | Infer from page | `nicotine pouches` |
+| URL | Yes | — | `https://acme.com/products/nicotine-pouches` |
+| Primary keyword | No | Infer from page | `modular workbench` |
 
 ## Process
 

@@ -51,10 +51,10 @@ knowledge/references/product-seo-llm-sop-2026.md  ← Raw SOP source (PDF extrac
 
 | Command | Description | Example |
 |---------|-------------|---------|
-| `/product-page-spec` | Generate the full product page SEO spec (Steps 1-6) | `/product-page-spec maxkick.com/products/nicotine-pouches` |
-| `/product-page-audit` | Audit an existing product page against all 16 steps | `/product-page-audit maxkick.com/products/nicotine-pouches` |
-| `/content-cluster` | Plan the 12-20 article cluster with publication schedule | `/content-cluster maxkick.com "nicotine pouches"` |
-| `/product-page-report` | Full pipeline: audit → spec → cluster → proposal → critic → delivery | `/product-page-report maxkick.com/products/nicotine-pouches` |
+| `/product-page-spec` | Generate the full product page SEO spec (Steps 1-6) | `/product-page-spec acme.com/products/nicotine-pouches` |
+| `/product-page-audit` | Audit an existing product page against all 16 steps | `/product-page-audit acme.com/products/nicotine-pouches` |
+| `/content-cluster` | Plan the 12-20 article cluster with publication schedule | `/content-cluster acme.com "modular workbench"` |
+| `/product-page-report` | Full pipeline: audit → spec → cluster → proposal → critic → delivery | `/product-page-report acme.com/products/nicotine-pouches` |
 
 ---
 

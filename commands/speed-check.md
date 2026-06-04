@@ -33,7 +33,7 @@ COST:   FREE (Lighthouse + PageSpeed only)
 
 EXAMPLES:
   /speed-check https://acme.com
-  /speed-check https://maxkickusa.com --device mobile
+  /speed-check https://acme.com --device mobile
 ```
 
 ## Trigger

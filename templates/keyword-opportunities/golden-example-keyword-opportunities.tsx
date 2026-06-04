@@ -1,7 +1,7 @@
 // =============================================================================
 // Golden Example — Keyword Opportunities Report (6-Page PDF Template)
 // =============================================================================
-// Domain: celavii.com | Date: Feb 18, 2026 | Data: keyword research pipeline
+// Domain: acme.com | Date: Feb 18, 2026 | Data: keyword research pipeline
 // See GOLDEN-EXAMPLE.md for the standard, page composition plan, and data contract.
 // Static HTML/CSS only — no Recharts. Print-optimized 8.5×11.
 // =============================================================================
@@ -15,16 +15,16 @@ import {
 
 // ===== BRAND CONSTANTS =====
 const BRAND = {
-  name: 'Celavii', tagline: 'Creator Intelligence Platform', domain: 'celavii.com',
-  date: 'February 2026', preparedFor: 'Celavii Team',
+  name: 'Acme', tagline: 'Modular Workshop Tools', domain: 'acme.com',
+  date: 'February 2026', preparedFor: 'Acme Team',
   colors: { primary: '#0066FF', secondary: '#6366F1', accent: '#10B981', orange: '#F97316', pink: '#EC4899' },
 }
 
 // ===== ⚠️  REPLACE ALL DATA BELOW WITH REAL VALUES ⚠️ =====
-// These are EXAMPLE constants from celavii.com. The agent MUST replace every
-// constant below with real data from the keyword research pipeline.
-// The template renders with example data so you can preview layout changes,
-// but ALL values must be swapped before generating the client PDF.
+// These are EXAMPLE constants from the fictional acme.com reference project.
+// The agent MUST replace every constant below with real data from the keyword
+// research pipeline. The template renders with example data so you can preview
+// layout changes, but ALL values must be swapped before generating the client PDF.
 // After replacing, set EXAMPLE_DATA_REPLACED = true to suppress the warning.
 
 const BASELINE = {
@@ -50,115 +50,115 @@ const SUMMARY_STATS = {
 
 // ===== QUICK WINS (positions 11-30) =====
 const QUICK_WINS = [
-  { kw: 'instagram analytics tools comparison', pos: 14, vol: 100, kd: 15, action: 'Add H2 section + internal links', gain: '+40 visits/mo' },
-  { kw: 'best influencer platform for small business', pos: 18, vol: 100, kd: 15, action: 'Optimize title tag + add FAQ schema', gain: '+25 visits/mo' },
-  { kw: 'creator management software review', pos: 22, vol: 100, kd: 29, action: 'Write supporting article + backlink', gain: '+15 visits/mo' },
+  { kw: 'workbench plans comparison', pos: 14, vol: 100, kd: 15, action: 'Add H2 section + internal links', gain: '+40 visits/mo' },
+  { kw: 'best shop tools for small workshop', pos: 18, vol: 100, kd: 15, action: 'Optimize title tag + add FAQ schema', gain: '+25 visits/mo' },
+  { kw: 'workshop management software review', pos: 22, vol: 100, kd: 29, action: 'Write supporting article + backlink', gain: '+15 visits/mo' },
 ]
 
 // ===== LOW-HANGING FRUIT (KD < 30, vol > 0) =====
 const LOW_HANGING = [
-  { kw: 'how to use instagram analytics', vol: 1000, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 5.0 },
-  { kw: 'instagram analytics report template', vol: 100, kd: 10, label: 'Easy', cluster: 'IG Analytics', score: 0.75 },
-  { kw: 'iconosquare instagram analytics', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'instagram analytics app', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'free instagram analytics', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'best instagram analytics tools 2025', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'ninjalitics instagram analytics', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'how to find instagram analytics', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'instagram analytics metrics', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'instagram engagement rate calculator', vol: 100, kd: 15, label: 'Easy', cluster: 'IG Analytics', score: 0.50 },
-  { kw: 'modash influencer marketing platform', vol: 100, kd: 15, label: 'Easy', cluster: 'Platforms', score: 0.50 },
-  { kw: 'aspire influencer marketing platform', vol: 100, kd: 15, label: 'Easy', cluster: 'Platforms', score: 0.50 },
-  { kw: 'best influencer platform for small biz', vol: 100, kd: 15, label: 'Easy', cluster: 'Platforms', score: 0.50 },
-  { kw: 'instagram influencer marketing platform', vol: 100, kd: 15, label: 'Easy', cluster: 'Platforms', score: 0.50 },
-  { kw: 'influencer marketing platform for creators', vol: 100, kd: 15, label: 'Easy', cluster: 'Platforms', score: 0.50 },
-  { kw: 'creatoriq influencer marketing platform', vol: 100, kd: 15, label: 'Easy', cluster: 'Platforms', score: 0.50 },
-  { kw: 'grin influencer marketing platform', vol: 100, kd: 15, label: 'Easy', cluster: 'Platforms', score: 0.50 },
-  { kw: 'creator economy tools', vol: 0, kd: 29, label: 'Medium', cluster: 'Creator Economy', score: 0.0 },
+  { kw: 'how to build a modular workbench', vol: 1000, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 5.0 },
+  { kw: 'workbench plans pdf', vol: 100, kd: 10, label: 'Easy', cluster: 'Workbench Guides', score: 0.75 },
+  { kw: 'rockler modular workbench', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'workbench planner app', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'free workbench plans', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'best workbenches 2026', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'kreg modular workbench', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'how to set up a workshop', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'workbench dimensions', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'workbench weight calculator', vol: 100, kd: 15, label: 'Easy', cluster: 'Workbench Guides', score: 0.50 },
+  { kw: 'rockler shop tools', vol: 100, kd: 15, label: 'Easy', cluster: 'Shop Tools', score: 0.50 },
+  { kw: 'lee valley shop tools', vol: 100, kd: 15, label: 'Easy', cluster: 'Shop Tools', score: 0.50 },
+  { kw: 'best shop tools for small workshop', vol: 100, kd: 15, label: 'Easy', cluster: 'Shop Tools', score: 0.50 },
+  { kw: 'maker fixtures and shop tools', vol: 100, kd: 15, label: 'Easy', cluster: 'Shop Tools', score: 0.50 },
+  { kw: 'shop tools for hobbyists', vol: 100, kd: 15, label: 'Easy', cluster: 'Shop Tools', score: 0.50 },
+  { kw: 'fine woodworking shop tools', vol: 100, kd: 15, label: 'Easy', cluster: 'Shop Tools', score: 0.50 },
+  { kw: 'garage journal shop tools', vol: 100, kd: 15, label: 'Easy', cluster: 'Shop Tools', score: 0.50 },
+  { kw: 'maker economy tools', vol: 0, kd: 29, label: 'Medium', cluster: 'Maker Economy', score: 0.0 },
 ]
 
 // ===== CONTENT GAPS (competitor keywords we don't rank for) =====
 const CONTENT_GAPS = [
-  { kw: 'influencer marketing platform', comp: 'Aspire', comp_pos: 3, vol: 1000, kd: 70 },
-  { kw: 'influencer marketing software', comp: 'GRIN', comp_pos: 4, vol: 500, kd: 65 },
-  { kw: 'creator management software', comp: 'CreatorIQ', comp_pos: 2, vol: 200, kd: 45 },
-  { kw: 'influencer campaign management', comp: 'Aspire', comp_pos: 5, vol: 100, kd: 40 },
-  { kw: 'influencer analytics dashboard', comp: 'Aspire', comp_pos: 7, vol: 100, kd: 15 },
-  { kw: 'ugc creator platform', comp: 'GRIN', comp_pos: 8, vol: 100, kd: 15 },
-  { kw: 'influencer outreach tools', comp: 'Modash', comp_pos: 6, vol: 100, kd: 15 },
-  { kw: 'micro influencer platform', comp: 'Modash', comp_pos: 4, vol: 100, kd: 15 },
-  { kw: 'influencer marketing roi calculator', comp: 'CreatorIQ', comp_pos: 3, vol: 100, kd: 15 },
-  { kw: 'influencer marketing for startups', comp: 'Aspire', comp_pos: 9, vol: 100, kd: 10 },
-  { kw: 'youtube influencer marketing', comp: 'GRIN', comp_pos: 5, vol: 100, kd: 35 },
-  { kw: 'tiktok influencer marketing platform', comp: 'CreatorIQ', comp_pos: 6, vol: 100, kd: 30 },
+  { kw: 'shop tools', comp: 'Rockler', comp_pos: 3, vol: 1000, kd: 70 },
+  { kw: 'workshop tools', comp: 'GarageJournal', comp_pos: 4, vol: 500, kd: 65 },
+  { kw: 'workshop management software', comp: 'LeeValley', comp_pos: 2, vol: 200, kd: 45 },
+  { kw: 'workshop project management', comp: 'Rockler', comp_pos: 5, vol: 100, kd: 40 },
+  { kw: 'maker fixtures dashboard', comp: 'Rockler', comp_pos: 7, vol: 100, kd: 15 },
+  { kw: 'ugc maker platform', comp: 'GarageJournal', comp_pos: 8, vol: 100, kd: 15 },
+  { kw: 'workshop outreach tools', comp: 'FineWoodworking', comp_pos: 6, vol: 100, kd: 15 },
+  { kw: 'micro workshop platform', comp: 'FineWoodworking', comp_pos: 4, vol: 100, kd: 15 },
+  { kw: 'workshop tool roi calculator', comp: 'LeeValley', comp_pos: 3, vol: 100, kd: 15 },
+  { kw: 'workshop tools for startups', comp: 'Rockler', comp_pos: 9, vol: 100, kd: 10 },
+  { kw: 'youtube woodworking tools', comp: 'GarageJournal', comp_pos: 5, vol: 100, kd: 35 },
+  { kw: 'tiktok maker shop platform', comp: 'LeeValley', comp_pos: 6, vol: 100, kd: 30 },
 ]
 
 // ===== RISING TRENDS (Google Trends data) =====
 const TRENDS = [
-  { kw: 'instagram analytics', change: '+31%', trend: 'rising', signal: 'RISING', current: 79, related: ['instagram insights 2026', 'ig analytics free', 'instagram metrics'] },
-  { kw: 'influencer marketing platform', change: '+18%', trend: 'rising', signal: 'RISING', current: 65, related: ['best influencer platform', 'influencer marketing tools'] },
-  { kw: 'creator economy', change: '+347%', trend: 'rising', signal: 'BREAKOUT', current: 42, related: ['creator economy tools', 'creator management'] },
-  { kw: 'ugc creator', change: '+89%', trend: 'rising', signal: 'RISING', current: 55, related: ['ugc platform', 'ugc content creator'] },
-  { kw: 'ai influencer marketing', change: '+215%', trend: 'rising', signal: 'BREAKOUT', current: 28, related: ['ai creator tools', 'ai influencer discovery'] },
+  { kw: 'modular workbench', change: '+31%', trend: 'rising', signal: 'RISING', current: 79, related: ['modular workbench 2026', 'workbench plans free', 'workbench dimensions'] },
+  { kw: 'shop tools', change: '+18%', trend: 'rising', signal: 'RISING', current: 65, related: ['best shop tools', 'workshop tools guide'] },
+  { kw: 'maker economy', change: '+347%', trend: 'rising', signal: 'BREAKOUT', current: 42, related: ['maker economy tools', 'workshop management'] },
+  { kw: 'ugc maker', change: '+89%', trend: 'rising', signal: 'RISING', current: 55, related: ['ugc workshop', 'ugc maker content'] },
+  { kw: 'ai workshop planning', change: '+215%', trend: 'rising', signal: 'BREAKOUT', current: 28, related: ['ai shop tools', 'ai workshop discovery'] },
 ]
 
 // ===== AUTOCOMPLETE (Google Suggest) =====
 const AUTOCOMPLETE = [
-  { suggestion: 'instagram analytics for business', seed: 'instagram analytics' },
-  { suggestion: 'instagram analytics not working', seed: 'instagram analytics' },
-  { suggestion: 'instagram analytics dashboard free', seed: 'instagram analytics' },
-  { suggestion: 'instagram analytics vs insights', seed: 'instagram analytics' },
-  { suggestion: 'best influencer marketing platform free', seed: 'influencer marketing platform' },
-  { suggestion: 'influencer marketing platform for small business', seed: 'influencer marketing platform' },
-  { suggestion: 'influencer marketing platform pricing', seed: 'influencer marketing platform' },
-  { suggestion: 'influencer marketing platform comparison 2026', seed: 'influencer marketing platform' },
+  { suggestion: 'modular workbench for business', seed: 'modular workbench' },
+  { suggestion: 'modular workbench not working', seed: 'modular workbench' },
+  { suggestion: 'modular workbench dashboard free', seed: 'modular workbench' },
+  { suggestion: 'modular workbench vs fixed', seed: 'modular workbench' },
+  { suggestion: 'best shop tools free', seed: 'shop tools' },
+  { suggestion: 'shop tools for small business', seed: 'shop tools' },
+  { suggestion: 'shop tools pricing', seed: 'shop tools' },
+  { suggestion: 'shop tools comparison 2026', seed: 'shop tools' },
 ]
 
 // ===== PRIORITY RANKINGS (all keywords scored) =====
 const RANKED = [
-  { r: 1, kw: 'how to use instagram analytics', vol: 1000, kd: 15, trend: '↑31%', tier: 'Quick Win', score: 5.00, est: 340 },
-  { r: 2, kw: 'instagram analytics', vol: 1000, kd: 70, trend: '↑31%', tier: 'Strategic', score: 1.07, est: 120 },
-  { r: 3, kw: 'instagram analytics tools', vol: 1000, kd: 70, trend: '↑31%', tier: 'Strategic', score: 1.07, est: 120 },
-  { r: 4, kw: 'influencer marketing platform', vol: 1000, kd: 70, trend: '↑18%', tier: 'Strategic', score: 1.07, est: 120 },
-  { r: 5, kw: 'instagram analytics report template', vol: 100, kd: 10, trend: 'stable', tier: 'Quick Win', score: 0.75, est: 45 },
-  { r: 6, kw: 'iconosquare instagram analytics', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 7, kw: 'instagram analytics app', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 8, kw: 'free instagram analytics', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 9, kw: 'best instagram analytics tools 2025', vol: 100, kd: 15, trend: '↑31%', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 10, kw: 'ninjalitics instagram analytics', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 11, kw: 'how to find instagram analytics', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 12, kw: 'instagram analytics for brands', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.33, est: 20 },
-  { r: 13, kw: 'instagram analytics metrics', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 14, kw: 'instagram engagement rate calculator', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 15, kw: 'modash influencer marketing platform', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 16, kw: 'aspire influencer marketing platform', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 17, kw: 'best influencer platform for small biz', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 18, kw: 'instagram influencer marketing platform', vol: 100, kd: 15, trend: '↑18%', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 19, kw: 'influencer marketing platform for creators', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
-  { r: 20, kw: 'creatoriq influencer marketing platform', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 1, kw: 'how to build a modular workbench', vol: 1000, kd: 15, trend: '↑31%', tier: 'Quick Win', score: 5.00, est: 340 },
+  { r: 2, kw: 'modular workbench', vol: 1000, kd: 70, trend: '↑31%', tier: 'Strategic', score: 1.07, est: 120 },
+  { r: 3, kw: 'modular workbench plans', vol: 1000, kd: 70, trend: '↑31%', tier: 'Strategic', score: 1.07, est: 120 },
+  { r: 4, kw: 'shop tools', vol: 1000, kd: 70, trend: '↑18%', tier: 'Strategic', score: 1.07, est: 120 },
+  { r: 5, kw: 'workbench plans pdf', vol: 100, kd: 10, trend: 'stable', tier: 'Quick Win', score: 0.75, est: 45 },
+  { r: 6, kw: 'rockler modular workbench', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 7, kw: 'workbench planner app', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 8, kw: 'free workbench plans', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 9, kw: 'best workbenches 2026', vol: 100, kd: 15, trend: '↑31%', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 10, kw: 'kreg modular workbench', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 11, kw: 'how to set up a workshop', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 12, kw: 'workbench for pro shops', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.33, est: 20 },
+  { r: 13, kw: 'workbench dimensions', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 14, kw: 'workbench weight calculator', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 15, kw: 'rockler shop tools', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 16, kw: 'lee valley shop tools', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 17, kw: 'best shop tools for small workshop', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 18, kw: 'maker fixtures and shop tools', vol: 100, kd: 15, trend: '↑18%', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 19, kw: 'shop tools for hobbyists', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
+  { r: 20, kw: 'fine woodworking shop tools', vol: 100, kd: 15, trend: 'stable', tier: 'Quick Win', score: 0.50, est: 30 },
 ]
 
 // ===== CONTENT BRIEFS (top 10 articles ready to write) =====
 const BRIEFS = [
-  { r: 1, title: 'How to Use Instagram Analytics: Complete 2026 Guide', slug: '/blog/instagram-analytics/how-to-use', kw: 'how to use instagram analytics', vol: 1000, wc: '2,500-3,000', intent: 'Informational' },
-  { r: 2, title: 'Best Instagram Analytics Tools 2026 (Free & Paid)', slug: '/blog/instagram-analytics/best-tools-2026', kw: 'best instagram analytics tools 2025', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
-  { r: 3, title: 'Instagram Analytics Report Template (Free Download)', slug: '/blog/instagram-analytics/report-template', kw: 'instagram analytics report template', vol: 100, wc: '2,000-2,500', intent: 'Informational' },
-  { r: 4, title: 'Free Instagram Analytics Tools: 7 Best Options', slug: '/blog/instagram-analytics/free-tools', kw: 'free instagram analytics', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
-  { r: 5, title: 'Instagram Engagement Rate Calculator + Formula', slug: '/blog/instagram-analytics/engagement-rate-calculator', kw: 'instagram engagement rate calculator', vol: 100, wc: '2,000-2,500', intent: 'Transactional' },
-  { r: 6, title: 'Best Influencer Marketing Platform for Small Business', slug: '/blog/influencer-platforms/for-small-business', kw: 'best influencer platform for small biz', vol: 100, wc: '2,500-3,000', intent: 'Commercial' },
-  { r: 7, title: 'Modash vs Celavii: Honest 2026 Comparison', slug: '/blog/influencer-platforms/modash-alternative', kw: 'modash influencer marketing platform', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
-  { r: 8, title: 'Instagram Analytics for Brands: What to Track', slug: '/blog/instagram-analytics/for-brands', kw: 'instagram analytics for brands', vol: 100, wc: '2,000-2,500', intent: 'Informational' },
-  { r: 9, title: 'Instagram Analytics Metrics That Actually Matter', slug: '/blog/instagram-analytics/metrics-that-matter', kw: 'instagram analytics metrics', vol: 100, wc: '2,500-3,000', intent: 'Informational' },
-  { r: 10, title: 'Aspire vs Celavii: Features, Pricing & Verdict', slug: '/blog/influencer-platforms/aspire-alternative', kw: 'aspire influencer marketing platform', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
+  { r: 1, title: 'How to Build a Modular Workbench: Complete 2026 Guide', slug: '/blog/modular-workbench-guides/how-to-build', kw: 'how to build a modular workbench', vol: 1000, wc: '2,500-3,000', intent: 'Informational' },
+  { r: 2, title: 'Best Workbenches 2026 (Free & Paid Plans)', slug: '/blog/modular-workbench-guides/best-workbenches-2026', kw: 'best workbenches 2026', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
+  { r: 3, title: 'Workbench Plans PDF (Free Download)', slug: '/blog/modular-workbench-guides/workbench-plans-pdf', kw: 'workbench plans pdf', vol: 100, wc: '2,000-2,500', intent: 'Informational' },
+  { r: 4, title: 'Free Workbench Plans: 7 Best Options', slug: '/blog/modular-workbench-guides/free-plans', kw: 'free workbench plans', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
+  { r: 5, title: 'Workbench Weight Calculator + Formula', slug: '/blog/modular-workbench-guides/weight-calculator', kw: 'workbench weight calculator', vol: 100, wc: '2,000-2,500', intent: 'Transactional' },
+  { r: 6, title: 'Best Shop Tools for Small Workshops', slug: '/blog/shop-tools/for-small-workshops', kw: 'best shop tools for small workshop', vol: 100, wc: '2,500-3,000', intent: 'Commercial' },
+  { r: 7, title: 'Rockler vs Acme: Honest 2026 Comparison', slug: '/blog/shop-tools/rockler-alternative', kw: 'rockler shop tools', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
+  { r: 8, title: 'Workbench for Pro Shops: What to Spec', slug: '/blog/modular-workbench-guides/for-pro-shops', kw: 'workbench for pro shops', vol: 100, wc: '2,000-2,500', intent: 'Informational' },
+  { r: 9, title: 'Workbench Dimensions That Actually Matter', slug: '/blog/modular-workbench-guides/dimensions-that-matter', kw: 'workbench dimensions', vol: 100, wc: '2,500-3,000', intent: 'Informational' },
+  { r: 10, title: 'Lee Valley vs Acme: Features, Pricing & Verdict', slug: '/blog/shop-tools/leevalley-alternative', kw: 'lee valley shop tools', vol: 100, wc: '2,000-2,500', intent: 'Commercial' },
 ]
 
 // ===== REVENUE PROJECTION =====
 const REVENUE = [
-  { period: '3 Months', traffic: '200-400', signups: '5-10', paid: '1-2', mrr: '$99-198' },
-  { period: '6 Months', traffic: '1,300-2,100', signups: '32-52', paid: '5-8', mrr: '$495-792' },
-  { period: '12 Months', traffic: '3,000-5,000', signups: '75-125', paid: '11-19', mrr: '$1,089-1,881' },
+  { period: '3 Months', traffic: '200-400', orders: '5-10', repeat: '1-2', rev: '$1.2K-2.4K' },
+  { period: '6 Months', traffic: '1,300-2,100', orders: '32-52', repeat: '5-8', rev: '$7.7K-12.5K' },
+  { period: '12 Months', traffic: '3,000-5,000', orders: '75-125', repeat: '11-19', rev: '$18K-30K' },
 ]
-const REVENUE_ASSUMPTIONS = { cvr: '2.5%', trial_to_paid: '15%', aov: '$99/mo' }
+const REVENUE_ASSUMPTIONS = { cvr: '2.5%', visitor_to_order: '15%', aov: '$240/order' }
 
 // Derived
 const N = 6 // total pages
@@ -169,7 +169,7 @@ const PW = ({ children, pg, noHF = false }: { children: React.ReactNode; pg: num
     <div className="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-20 -mr-32 -mt-32 print:hidden" />
     <div className="flex flex-col h-full relative z-10">
       {!noHF && <div className="mb-3 flex justify-between items-center text-[7px] font-bold text-gray-400 uppercase tracking-[0.15em] border-b border-gray-100 pb-3">
-        <div className="flex items-center gap-2"><div className="w-5 h-5 bg-blue-600 rounded flex items-center justify-center"><span className="text-[10px] font-black text-white">C</span></div><span className="text-gray-500">{BRAND.name}</span><span className="text-gray-300">|</span><span>Keyword Opportunities Report</span></div>
+        <div className="flex items-center gap-2"><div className="w-5 h-5 bg-blue-600 rounded flex items-center justify-center"><span className="text-[10px] font-black text-white">A</span></div><span className="text-gray-500">{BRAND.name}</span><span className="text-gray-300">|</span><span>Keyword Opportunities Report</span></div>
         <div>Confidential — {BRAND.date}</div>
       </div>}
       {children}
@@ -200,7 +200,7 @@ export default function KeywordOpportunitiesReport() {
     <div className="min-h-screen bg-gradient-to-br from-slate-100 to-gray-50">
       <header className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 print:hidden shadow-sm">
         <div className="max-w-[8.5in] mx-auto px-8 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-6"><div className="flex items-center gap-2 text-gray-500"><FileText className="w-4 h-4" /><span className="text-sm font-semibold">Documents</span></div><div className="h-4 w-[1px] bg-gray-200" /><div className="flex items-center gap-2"><div className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center"><span className="text-white font-bold text-xs">C</span></div><span className="text-sm font-bold">Keyword Opportunities — {BRAND.domain}</span></div></div>
+          <div className="flex items-center gap-6"><div className="flex items-center gap-2 text-gray-500"><FileText className="w-4 h-4" /><span className="text-sm font-semibold">Documents</span></div><div className="h-4 w-[1px] bg-gray-200" /><div className="flex items-center gap-2"><div className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center"><span className="text-white font-bold text-xs">A</span></div><span className="text-sm font-bold">Keyword Opportunities — {BRAND.domain}</span></div></div>
           <button onClick={() => window.print()} className="flex items-center gap-2 px-6 py-2 bg-gray-900 text-white text-sm font-bold rounded-xl hover:bg-black transition-all shadow-lg active:scale-95"><Printer className="w-4 h-4" />Download PDF</button>
         </div>
       </header>
@@ -211,7 +211,7 @@ export default function KeywordOpportunitiesReport() {
   <div className="h-full flex flex-col relative -m-[0.4in] p-[0.4in]">
     <div className="space-y-6 relative z-10">
       <div className="flex items-start justify-between">
-        <div className="flex items-center gap-4"><div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl print:shadow-none bg-gradient-to-br from-blue-600 to-cyan-500"><span className="text-white font-black text-2xl">C</span></div><div><div className="text-xl font-black tracking-tighter text-gray-900 uppercase">{BRAND.name}</div><div className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em]">{BRAND.tagline}</div></div></div>
+        <div className="flex items-center gap-4"><div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl print:shadow-none bg-gradient-to-br from-blue-600 to-cyan-500"><span className="text-white font-black text-2xl">A</span></div><div><div className="text-xl font-black tracking-tighter text-gray-900 uppercase">{BRAND.name}</div><div className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em]">{BRAND.tagline}</div></div></div>
         <div className="text-right text-[10px] text-gray-400 font-medium"><div>{BRAND.date}</div><div>Prepared for {BRAND.preparedFor}</div></div>
       </div>
       <div className="pt-8">
@@ -305,7 +305,7 @@ export default function KeywordOpportunitiesReport() {
         <td className="py-1 text-center text-gray-600">{k.vol.toLocaleString()}</td>
         <td className="py-1 text-center text-gray-600">{k.kd}</td>
         <td className="py-1 text-center"><KDBadge kd={k.kd} label={k.label} /></td>
-        <td className="py-1 text-center"><span className={`text-[6.5px] font-bold px-1.5 py-0.5 rounded ${k.cluster === 'IG Analytics' ? 'bg-blue-50 text-blue-600' : k.cluster === 'Platforms' ? 'bg-indigo-50 text-indigo-600' : 'bg-purple-50 text-purple-600'}`}>{k.cluster}</span></td>
+        <td className="py-1 text-center"><span className={`text-[6.5px] font-bold px-1.5 py-0.5 rounded ${k.cluster === 'Workbench Guides' ? 'bg-blue-50 text-blue-600' : k.cluster === 'Shop Tools' ? 'bg-indigo-50 text-indigo-600' : 'bg-purple-50 text-purple-600'}`}>{k.cluster}</span></td>
         <td className="py-1 text-center font-black text-blue-600">{k.score.toFixed(2)}</td>
       </tr>
     ))}</tbody></table>
@@ -365,7 +365,7 @@ export default function KeywordOpportunitiesReport() {
 
   <div className="mt-3 bg-emerald-50 rounded-xl p-2.5 border border-emerald-100">
     <div className="text-[8px] font-bold text-emerald-700">Early Mover Advantage</div>
-    <div className="text-[7px] text-emerald-600 mt-0.5">Keywords marked BREAKOUT (+100%+) indicate explosive growth. Publishing content now captures traffic before competitors react. &ldquo;AI influencer marketing&rdquo; at +215% is the highest-value emerging opportunity.</div>
+    <div className="text-[7px] text-emerald-600 mt-0.5">Keywords marked BREAKOUT (+100%+) indicate explosive growth. Publishing content now captures traffic before competitors react. &ldquo;AI workshop planning&rdquo; at +215% is the highest-value emerging opportunity.</div>
   </div>
 </PW>
 
@@ -449,20 +449,20 @@ export default function KeywordOpportunitiesReport() {
     <table className="w-full text-[9px]"><thead><tr className="border-b border-white/10">
       <th className="text-left py-1.5 font-black text-gray-400 text-[8px]">Period</th>
       <th className="text-center py-1.5 font-black text-gray-400 text-[8px]">Organic Traffic</th>
-      <th className="text-center py-1.5 font-black text-gray-400 text-[8px]">Signups ({REVENUE_ASSUMPTIONS.cvr})</th>
-      <th className="text-center py-1.5 font-black text-gray-400 text-[8px]">Paid ({REVENUE_ASSUMPTIONS.trial_to_paid})</th>
-      <th className="text-right py-1.5 font-black text-emerald-400 text-[8px]">MRR ({REVENUE_ASSUMPTIONS.aov})</th>
+      <th className="text-center py-1.5 font-black text-gray-400 text-[8px]">Orders ({REVENUE_ASSUMPTIONS.cvr})</th>
+      <th className="text-center py-1.5 font-black text-gray-400 text-[8px]">Repeat ({REVENUE_ASSUMPTIONS.visitor_to_order})</th>
+      <th className="text-right py-1.5 font-black text-emerald-400 text-[8px]">Revenue ({REVENUE_ASSUMPTIONS.aov})</th>
     </tr></thead><tbody>{REVENUE.map((r, i) => (
       <tr key={r.period} className={`border-b border-white/5 ${i === REVENUE.length - 1 ? 'bg-emerald-900/20' : ''}`}>
         <td className="py-2 font-bold text-white text-[10px]">{r.period}</td>
         <td className="py-2 text-center text-gray-300">{r.traffic}</td>
-        <td className="py-2 text-center text-gray-300">{r.signups}</td>
-        <td className="py-2 text-center text-gray-300">{r.paid}</td>
-        <td className="py-2 text-right font-black text-emerald-400 text-[11px]">{r.mrr}</td>
+        <td className="py-2 text-center text-gray-300">{r.orders}</td>
+        <td className="py-2 text-center text-gray-300">{r.repeat}</td>
+        <td className="py-2 text-right font-black text-emerald-400 text-[11px]">{r.rev}</td>
       </tr>
     ))}</tbody></table>
     <div className="mt-3 pt-2 border-t border-white/10 text-[7px] text-gray-500">
-      Assumptions: {REVENUE_ASSUMPTIONS.cvr} visitor→trial CVR, {REVENUE_ASSUMPTIONS.trial_to_paid} trial→paid, {REVENUE_ASSUMPTIONS.aov} per user. Based on top 20 keyword traffic estimates.
+      Assumptions: {REVENUE_ASSUMPTIONS.cvr} visitor→order CVR, {REVENUE_ASSUMPTIONS.visitor_to_order} order→repeat, {REVENUE_ASSUMPTIONS.aov}. Based on top 20 keyword traffic estimates.
     </div>
   </div>
 
@@ -499,7 +499,7 @@ export default function KeywordOpportunitiesReport() {
   <div className="bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl p-5 text-center">
     <div className="text-[13px] font-black text-white mb-1">Ready to Execute?</div>
     <div className="text-[9px] text-blue-100 mb-3 max-w-[60%] mx-auto">
-      Run <span className="font-mono bg-white/20 px-1.5 py-0.5 rounded">/content_cluster {BRAND.domain} &quot;instagram analytics&quot;</span> to generate the full content silo plan with article briefs, interlinking map, and publication schedule.
+      Run <span className="font-mono bg-white/20 px-1.5 py-0.5 rounded">/content_cluster {BRAND.domain} &quot;modular workbench&quot;</span> to generate the full content silo plan with article briefs, interlinking map, and publication schedule.
     </div>
     <div className="text-[8px] text-blue-200">Or run <span className="font-mono bg-white/10 px-1 py-0.5 rounded">/seo_strategy {BRAND.domain}</span> for the complete 6-phase strategy engagement.</div>
   </div>

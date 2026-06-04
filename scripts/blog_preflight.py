@@ -98,7 +98,7 @@ def validate_folder(folder_path: Path) -> dict:
                 issues.append(f'Banned frontmatter field present: {field}')
 
         # 7. Check valid author
-        valid_authors = ['elioth-fraijo', 'moiz-punjwani', 'acme-team']
+        valid_authors = ['acme-team']
         author_match = re.search(r'^author:\s*"?([^\s"]+)"?\s*$', fm_text, re.MULTILINE)
         if author_match:
             author = author_match.group(1)

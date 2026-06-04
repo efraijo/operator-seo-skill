@@ -1,5 +1,5 @@
 {/* ============================================================
-   CELAVII BLOG TEMPLATE — v2.1
+   BLOG TEMPLATE — v2.1
    
    INSTRUCTIONS:
    1. Copy this file and rename it to your slug: my-article-slug.mdx
@@ -55,7 +55,7 @@ description: >-
   150-160 character meta description. Include primary keyword near the start.
   This becomes the Google search snippet.
 date: '2026-MM-DD'
-author: elioth-fraijo
+author: acme-team
 silo: ai-workflows
 coverImage: "PLACEHOLDER: Descriptive scene for asset agents — colors, mood, key visual elements"
 coverImageAlt: Descriptive alt text for the cover image — include topic keywords naturally
@@ -70,9 +70,8 @@ lastUpdated: '2026-MM-DD'
    FRONTMATTER REFERENCE
    
    author (REQUIRED — use ID, not display name):
-     - elioth-fraijo (default)
-     - moiz-punjwani
-     - acme-team
+     - acme-team (default)
+     - your-author-id (add additional IDs as needed)
    
    silo (REQUIRED — pick one):
      - creator-analytics    → engagement rates, metrics, calculators, benchmarks
@@ -248,7 +247,7 @@ Final 2-3 paragraphs tying everything together. Restate the core value prop. Ref
    
    Frontmatter:
    [ ] All fields filled in (title, slug, description, date, author, silo, coverImage, coverImageAlt, tags, lastUpdated)
-   [ ] author is a valid production ID (e.g., elioth-fraijo), NOT a display name or deprecated persona
+   [ ] author is a valid production ID (e.g., acme-team), NOT a display name or deprecated persona
    [ ] silo is one of: creator-analytics, ai-workflows, network-intelligence, industry
    [ ] slug matches the filename (minus .mdx extension)
    [ ] description is 150-160 characters

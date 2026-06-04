@@ -29,9 +29,9 @@ These are drafting aids only — the final `.mdx` file must NOT contain them:
 - `{/* ... */}` template comments
 
 ### Author Format
-- Use author **ID** (slug), not display name: `author: elioth-fraijo`
-- Valid production IDs: `elioth-fraijo`, `moiz-punjwani`, `acme-team`
-- ⛔ DEPRECATED (do NOT use): `max-eisenhardt`, `alex-rivera`, `jordan-chen`
+- Use author **ID** (slug), not display name: `author: acme-team`
+- Valid production IDs (example set): `acme-team`, `max-eisenhardt`, `alex-rivera`, `jordan-chen`
+- Add or remove IDs to match the production author roster for your project.
 
 ### Auto-Generated Frontmatter (DO NOT include)
 - `ogImage`, `twitterCard`, `canonicalUrl`, `category`

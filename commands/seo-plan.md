@@ -34,7 +34,7 @@ COST:   ~$1.00 (3-5 Apify calls)
 
 EXAMPLES:
   /seo-plan acme.com
-  /seo-plan maxkickusa.com zyn.com rogue-nicotine.com
+  /seo-plan acme.com rockler.com leevalley.com
 ```
 
 ## Trigger

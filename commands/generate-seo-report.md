@@ -38,7 +38,7 @@ COST:   ~$3.00 (12+ Apify calls)
 
 EXAMPLES:
   /generate-seo-report acme.com
-  /generate-seo-report maxkickusa.com zyn.com
+  /generate-seo-report acme.com rockler.com
 ```
 
 ## Trigger

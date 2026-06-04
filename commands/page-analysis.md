@@ -33,7 +33,7 @@ COST:   FREE (web_fetch + curl + Lighthouse)
 
 EXAMPLES:
   /page-analysis https://acme.com/features/analytics
-  /page-analysis https://maxkickusa.com/products/zyn "nicotine pouches"
+  /page-analysis https://acme.com/products/zyn "modular workbench"
 ```
 
 ## Trigger

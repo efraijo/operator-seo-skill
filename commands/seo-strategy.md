@@ -45,7 +45,7 @@ COST:   ~$5-8 (20-40 Apify calls — deeper data gathering)
 
 EXAMPLES:
   /seo_strategy acme.com
-  /seo_strategy maxkickusa.com zyn.com rogue-nicotine.com
+  /seo_strategy acme.com rockler.com leevalley.com
 ```
 
 ## Trigger

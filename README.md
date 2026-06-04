@@ -24,7 +24,7 @@ You don't need to install anything. The most valuable parts of this repo are the
 | [skills/orchestrator/seo-orchestrator/SKILL.md](skills/orchestrator/seo-orchestrator/SKILL.md) | A real orchestrator routing table — 23 task types with mandatory tool-call minimums |
 | [skills/orchestrator/blog-orchestrator/SKILL.md](skills/orchestrator/blog-orchestrator/SKILL.md) | The content-side orchestrator — spawns leaf agents (researcher, writer, SEO, reviewer) per phase |
 | [skills/monitoring/seo-drift/SKILL.md](skills/monitoring/seo-drift/SKILL.md) | SQLite-backed drift detection — reproducible agent monitoring |
-| [skills/audio/blog-audio/SKILL.md](skills/audio/blog-audio/SKILL.md) | Podcast-style TTS pipeline (Gemini 3.1 Pro dialogue + Flash TTS, ~$0.03 per post) |
+| [skills/audio/blog-audio/SKILL.md](skills/audio/blog-audio/SKILL.md) | Podcast-style TTS pipeline (Gemini Flash TTS or MiniMax via Replicate, ~$0.50 per audio typical) |
 | [references/strategy-state-schema.json](references/strategy-state-schema.json) | A multi-phase state file that lets one pipeline span days and survive resumption |
 | [agents/](agents/) | 5 leaf-agent personality definitions (researcher, writer, rewriter, SEO, reviewer) the orchestrator spawns into |
 
@@ -40,7 +40,7 @@ Borrow the pieces that fit. Each sub-skill folder is self-contained (one SKILL.m
 | Multi-phase pipelines with state | [skills/strategy/seo-strategy/](skills/strategy/seo-strategy/) + [references/strategy-state-schema.json](references/strategy-state-schema.json) — 7-phase pattern with resumable state |
 | Cross-model factcheck or critic | [skills/monitoring/blog-factcheck/](skills/monitoring/blog-factcheck/) + constitution Article 19 — Gemini ≠ GPT-5.4 enforcement pattern |
 | AI-slop detection | [scripts/ai_detect.py](scripts/ai_detect.py) — statistical AI-tell detector (burstiness, TTR, trigger words), 460 LOC, standalone |
-| Audio / podcast generation | [skills/audio/blog-audio/](skills/audio/blog-audio/) — MDX → dialogue → Gemini Flash TTS |
+| Audio / podcast generation | [skills/audio/blog-audio/](skills/audio/blog-audio/) — MDX → dialogue → Gemini Flash TTS or MiniMax via Replicate (~$0.50 per audio typical) |
 | An OpenClaw integration | The `seo` plugin manifest in [.claude-plugin/plugin.json](.claude-plugin/plugin.json) — the shape OpenClaw uses to register skill packs |
 | A skill pack of your own | The whole layout. Fork this repo, swap SEO + blog for your domain (legal, finance, ops), keep the orchestrator + constitution + leaf-agent patterns. |
 
@@ -120,7 +120,8 @@ Drop-in install with `git clone ~/.claude/skills/seo` — full setup including A
                           │  • Google APIs (6)      │
                           │  • Lighthouse / OSS (8) │
                           │  • Firecrawl + Brave    │
-                          │  • Gemini (dialogue+TTS)│
+                          │  • Gemini Flash TTS /   │
+                          │    MiniMax (Replicate)  │
                           └─────────────────────────┘
 ```
 
@@ -152,7 +153,7 @@ operator-seo-skill/
 │   ├── monitoring/        (5)  drift, GSC/GA4, factcheck, cannibalization
 │   ├── competitive/       (2)  competitor analysis
 │   ├── reporting/         (3)  report assembly + repurposing
-│   ├── audio/             (1)  blog-audio (Gemini TTS pipeline)
+│   ├── audio/             (1)  blog-audio (Gemini Flash TTS or MiniMax via Replicate, ~$0.50/audio typical)
 │   └── utility/           (1)  seo-help
 │
 ├── agents/                ← 5 leaf-agent personalities (researcher, writer, rewriter, SEO, reviewer)

@@ -6,7 +6,7 @@ Thanks for your interest. This pack is open to PRs that improve the orchestrator
 
 ## Ground rules
 
-1. **The constitution is the contract.** Changes to [references/constitution.md](references/constitution.md) require explicit justification in the PR description. The 14 articles exist because they prevent specific failure modes — don't relax them without showing the failure mode is gone.
+1. **The constitution is the contract.** Changes to [references/constitution.md](references/constitution.md) require explicit justification in the PR description. The 26 articles exist because they prevent specific failure modes — don't relax them without showing the failure mode is gone.
 
 2. **No raw LLM output in deterministic phases.** Phase 2 (Aggregate) of the strategy pipeline MUST stay deterministic Python. If your change introduces an LLM call there, it's the wrong layer.
 

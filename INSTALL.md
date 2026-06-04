@@ -22,11 +22,11 @@ Recommended: a project directory with a `.seo-config.json` at the root (the skil
 
 ```bash
 # Option A: as a global Claude Code skill
-git clone https://github.com/<you>/operator-seo-skill ~/.claude/skills/seo
+git clone https://github.com/your-org/operator-seo-skill ~/.claude/skills/seo
 
 # Option B: as a project-scoped skill
 cd /path/to/your/project
-git clone https://github.com/<you>/operator-seo-skill .claude/skills/seo
+git clone https://github.com/your-org/operator-seo-skill .claude/skills/seo
 ```
 
 Verify Claude Code sees it:
@@ -90,7 +90,7 @@ python3 ~/.claude/skills/seo/scripts/project_config.py
 
 ### 3a. Required: Apify (competitive intel)
 
-Apify is the spine of competitive analysis. Without it, ~10 of the 36 sub-skills degrade.
+Apify is the spine of competitive analysis. Without it, ~10 of the 51 sub-skills degrade.
 
 1. Create an account at https://apify.com
 2. Copy your API token from the console

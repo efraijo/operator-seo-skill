@@ -34,7 +34,7 @@ COST:   ~$1.50 (6-8 Apify calls)
 
 EXAMPLES:
   /competitor-seo acme.com
-  /competitor-seo maxkickusa.com zyn.com rogue-nicotine.com
+  /competitor-seo acme.com rockler.com leevalley.com
 ```
 
 ## Trigger

@@ -1,13 +1,13 @@
 # Golden Example — SEO Strategy Report
 
-> **Note:** This is a real artifact from a production run, preserved as a reference for what a 9-page strategy report should look like. The data, brand voice, and visualizations are from Celavii.com — they're here as a gold standard you can compare your own runs against, not as a generic template. The reusable scaffold is `golden-example-strategy-report.tsx`; replace Celavii-specific data with your own.
+> **Note:** This is a reference artifact preserved as the gold standard for what a 9-page strategy report should look like. The data, brand voice, and visualizations use the fictional **Acme** project (modular workshop tools, also used in `examples/strategy-state.example.json`). They're here as a gold standard you can compare your own runs against, not as a generic template. The reusable scaffold is `golden-example-strategy-report.tsx`; replace Acme-specific data with your own.
 
-> **Source:** Celavii.com — Feb 18-19, 2026
+> **Source:** Acme (fictional reference project) — Feb 18-19, 2026
 > **File:** `golden-example-strategy-report.tsx` (9-page base template)
-> **Live golden standard:** `projects/celavii/deliverables/seo-report/src/app/page.tsx` (14 pages — expanded through 4 rounds of visual critique)
-> **Data:** `projects/celavii/research/seo/strategy-state.json`
+> **Live golden standard:** `projects/acme/deliverables/seo-report/src/app/page.tsx` (14 pages — expanded through 4 rounds of visual critique)
+> **Data:** `projects/acme/research/seo/strategy-state.json`
 > **Pipeline:** `/seo_strategy` (7-phase: Acquire → Discover → Analyze → Aggregate → Plan → Deliver → Report)
-> **Design rules:** `projects/celavii/deliverables/seo-report/GOLDEN-RULE-LEARNINGS.md`
+> **Design rules:** `projects/acme/deliverables/seo-report/GOLDEN-RULE-LEARNINGS.md`
 
 ---
 
@@ -31,7 +31,7 @@ This is the **reference standard** for all SEO strategy reports generated throug
 
 ### 2. Pages Every Report Must Have (9-14 total)
 
-> **Note:** The base template has 9 pages. The celavii golden standard expanded to 14 pages through iterative visual critique — splitting dense pages (P4→P4+P5), adding supplemental content (Content Strategy Deep Dive, Use Cases), and including a Deliverables page. Use the 14-page celavii report as the gold standard for comprehensive proposals.
+> **Note:** The base template has 9 pages. The Acme golden standard expanded to 14 pages through iterative visual critique — splitting dense pages (P4→P4+P5), adding supplemental content (Content Strategy Deep Dive, Use Cases), and including a Deliverables page. Use the 14-page Acme report as the gold standard for comprehensive proposals.
 
 **Page 1 — Cover:**
 - Brand logo/mark + "Prepared For" recipient
@@ -48,16 +48,16 @@ This is the **reference standard** for all SEO strategy reports generated throug
 
 **Page 3 — Competitive Landscape:**
 - Competitor Authority table + DR bar chart (side-by-side)
-- Keyword Dominance Matrix (dark): 8 high-value keywords × 4 competitors — shows estimated SERP positions (1-3 red, 5-10 orange, — gray) + Celavii's play for each keyword
-- Content Gaps grid (4 cards): per-competitor weaknesses Celavii can exploit
-- Keyword Landscape cards (3 categories: IG Analytics 4,700/mo, Influencer Platforms 2,900/mo, Creator Economy 0/mo)
-- "What This Means" callout highlighting that no competitor produces educational IG analytics content
+- Keyword Dominance Matrix (dark): 8 high-value keywords × 4 competitors — shows estimated SERP positions (1-3 red, 5-10 orange, — gray) + Acme's play for each keyword
+- Content Gaps grid (4 cards): per-competitor weaknesses Acme can exploit
+- Keyword Landscape cards (3 categories: Modular Workbench Guides 4,700/mo, Shop Tools 2,900/mo, Maker Economy 0/mo)
+- "What This Means" callout highlighting that no competitor produces educational modular-workbench content
 
 **Page 4 — Opportunity Analysis:**
 - Scoring formula parameters (5 metrics: CTR, trend, KD map, quick wins, total vol)
-- All 44 keywords in 2-column layout: IG Analytics (20 kws) left, Influencer Platforms (20 kws) right
-- Creator Economy (4 kws, dark panel) + Theme Volume cards with progress bars
-- "What This Means" callout: 38/44 Unknown KD = no competition, Creator Economy reserved for Phase 2
+- All 44 keywords in 2-column layout: Modular Workbench Guides (20 kws) left, Shop Tools (20 kws) right
+- Maker Economy (4 kws, dark panel) + Theme Volume cards with progress bars
+- "What This Means" callout: 38/44 Unknown KD = no competition, Maker Economy reserved for Phase 2
 
 **Page 5 — Content Roadmap:**
 - Per-cluster article tables (title, volume, KD, week)
@@ -128,9 +128,9 @@ COMPETITORS        ← phases.analyze.competitors
 KW_DOMINANCE       ← phases.analyze.keyword_dominance (agent builds from research)
 COMPETITOR_GAPS    ← phases.analyze.competitor_gaps (agent writes from research)
 KW_LANDSCAPE       ← phases.prioritize.top_themes
-KW_IG              ← phases.prioritize.ranked_opportunities (IG silo keywords)
-KW_IP              ← phases.prioritize.ranked_opportunities (IP silo keywords)
-KW_CE              ← phases.prioritize.ranked_opportunities (creator economy)
+KW_IG              ← phases.prioritize.ranked_opportunities (silo A keywords — modular workbench guides)
+KW_IP              ← phases.prioritize.ranked_opportunities (silo B keywords — shop tools)
+KW_CE              ← phases.prioritize.ranked_opportunities (maker economy)
 CLUSTERS           ← phases.plan.clusters
 CANNIBALIZATION    ← phases.plan.cannibalization_check
 TECHNICAL_FIXES    ← phases.deliver.technical_fixes
@@ -172,8 +172,8 @@ Page 3 (Competitive):
 
 Page 4 (Opportunities — all 44 keywords):
   [Accent] 5-col scoring formula parameters                         ~10%
-  [Light]  2-col keyword tables: IG (20) left + IP (20) right       ~55%
-  [Dark]   3-col: Creator Economy (4) + 2× theme volume cards       ~15%
+  [Light]  2-col keyword tables: Workbench Guides (20) + Shop Tools (20)  ~55%
+  [Dark]   3-col: Maker Economy (4) + 2× theme volume cards         ~15%
   [Accent] "What This Means" callout                                ~20%
 
 Page 5 (Content Roadmap):
@@ -226,7 +226,7 @@ Page 7 (Revenue + Timeline):
    → Page 2: BASELINE, TOOLS_USED, SCHEMAS (from state-data.ts)
    → Page 3: COMPETITORS, KW_DOMINANCE, COMPETITOR_GAPS, KW_LANDSCAPE
              (KW_DOMINANCE + GAPS: agent builds from seo-strategy-*.md competitive analysis)
-   → Page 4: KW_IG, KW_IP, KW_CE — all keywords grouped by silo
+   → Page 4: KW_IG (silo A), KW_IP (silo B), KW_CE — all keywords grouped by silo
              (agent splits ranked_opportunities by theme from cluster-plan-*.md)
    → Page 5: CLUSTERS (from state-data.ts)
    → Page 6: FIXES_CRITICAL/HIGH/MEDIUM, QUICK_WINS (from state-data.ts)
@@ -252,9 +252,9 @@ Page 7 (Revenue + Timeline):
 
 | Date | Change | Reason |
 |------|--------|--------|
-| 2026-02-18 | Initial golden example (celavii.com) | First complete 5-phase pipeline E2E |
+| 2026-02-18 | Initial golden example (acme.com — fictional reference project) | First complete 5-phase pipeline E2E |
 | 2026-02-18 | Page 3: Keyword Dominance Matrix + content gaps | Show what competitors rank for |
 | 2026-02-18 | Page 4: All 44 keywords in 2-column silo layout | Was only showing top 10 |
 | 2026-02-18 | Script: expanded state-data.ts extraction + agent workflow | Document per-page constants |
-| 2026-02-19 | Live golden standard expanded to 14 pages (celavii) | 4 rounds visual critique: P4 split, Content Strategy Deep Dive, Use Cases, Deliverables pages added |
+| 2026-02-19 | Live golden standard expanded to 14 pages (Acme) | 4 rounds visual critique: P4 split, Content Strategy Deep Dive, Use Cases, Deliverables pages added |
 | 2026-02-19 | Golden rule learnings documented | Font hierarchy (7px min), density limits (6 cards/page), split/merge rules, iterative critique pipeline |

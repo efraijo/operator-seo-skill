@@ -1,7 +1,7 @@
 // =============================================================================
 // Golden Example — Content Cluster Report (5-Page PDF Template)
 // =============================================================================
-// Domain: celavii.com | Topic: Instagram Analytics | Date: Feb 18, 2026
+// Domain: acme.com | Topic: Modular Workbench Guides | Date: Feb 18, 2026
 // See GOLDEN-EXAMPLE.md for the standard, page composition plan, and data contract.
 // Static HTML/CSS only — no Recharts. Print-optimized 8.5×11.
 // =============================================================================
@@ -15,69 +15,69 @@ import {
 
 // ===== BRAND CONSTANTS =====
 const BRAND = {
-  name: 'Celavii', tagline: 'Creator Intelligence Platform', domain: 'celavii.com',
-  date: 'February 2026', preparedFor: 'Celavii Team',
+  name: 'Acme', tagline: 'Modular Workshop Tools', domain: 'acme.com',
+  date: 'February 2026', preparedFor: 'Acme Team',
   colors: { primary: '#0066FF', secondary: '#6366F1', accent: '#10B981', orange: '#F97316', pink: '#EC4899' },
 }
 
 // ===== ⚠️  REPLACE ALL DATA BELOW WITH REAL VALUES ⚠️ =====
-// These are EXAMPLE constants from celavii.com. The agent MUST replace every
-// constant below with real data from the content cluster pipeline.
-// The template renders with example data so you can preview layout changes,
-// but ALL values must be swapped before generating the client PDF.
+// These are EXAMPLE constants from the fictional acme.com reference project.
+// The agent MUST replace every constant below with real data from the content
+// cluster pipeline. The template renders with example data so you can preview
+// layout changes, but ALL values must be swapped before generating the client PDF.
 // After replacing, set EXAMPLE_DATA_REPLACED = true to suppress the warning.
 
 const TOPIC = {
-  primary: 'Instagram Analytics',
-  seed_keyword: 'instagram analytics',
+  primary: 'Modular Workbench Guides',
+  seed_keyword: 'modular workbench',
   seed_volume: 1000,
   seed_kd: 70,
   total_volume: 4700,
   total_keywords: 20,
-  pillar_url: '/blog/instagram-analytics',
+  pillar_url: '/blog/modular-workbench-guides',
 }
 
 const KW_RESEARCH = [
-  { kw: 'how to use instagram analytics', vol: 1000, kd: 15, intent: 'Informational', cluster: 'Tutorial' },
-  { kw: 'instagram analytics', vol: 1000, kd: 70, intent: 'Informational', cluster: 'Pillar' },
-  { kw: 'instagram analytics tools', vol: 1000, kd: 70, intent: 'Commercial', cluster: 'Tools' },
-  { kw: 'instagram analytics report template', vol: 100, kd: 10, intent: 'Informational', cluster: 'Templates' },
-  { kw: 'iconosquare instagram analytics', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Reviews' },
-  { kw: 'instagram analytics app', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Tools' },
-  { kw: 'free instagram analytics', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Tools' },
-  { kw: 'best instagram analytics tools 2025', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Tools' },
-  { kw: 'ninjalitics instagram analytics', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Reviews' },
-  { kw: 'how to find instagram analytics', vol: 100, kd: 15, intent: 'Informational', cluster: 'Tutorial' },
-  { kw: 'instagram analytics for brands', vol: 100, kd: 15, intent: 'Informational', cluster: 'Use Cases' },
-  { kw: 'instagram analytics metrics', vol: 100, kd: 15, intent: 'Informational', cluster: 'Metrics' },
-  { kw: 'instagram engagement rate calculator', vol: 100, kd: 15, intent: 'Transactional', cluster: 'Tools' },
-  { kw: 'instagram analytics competitor', vol: 100, kd: 15, intent: 'Informational', cluster: 'Use Cases' },
-  { kw: 'instagram analytics api', vol: 100, kd: 15, intent: 'Informational', cluster: 'Technical' },
+  { kw: 'how to build a modular workbench', vol: 1000, kd: 15, intent: 'Informational', cluster: 'Tutorial' },
+  { kw: 'modular workbench', vol: 1000, kd: 70, intent: 'Informational', cluster: 'Pillar' },
+  { kw: 'modular workbench plans', vol: 1000, kd: 70, intent: 'Commercial', cluster: 'Plans' },
+  { kw: 'workbench plans pdf', vol: 100, kd: 10, intent: 'Informational', cluster: 'Templates' },
+  { kw: 'rockler modular workbench', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Reviews' },
+  { kw: 'workbench planner app', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Tools' },
+  { kw: 'free workbench plans', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Plans' },
+  { kw: 'best workbenches 2026', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Reviews' },
+  { kw: 'kreg modular workbench', vol: 100, kd: 15, intent: 'Commercial', cluster: 'Reviews' },
+  { kw: 'how to set up a workshop', vol: 100, kd: 15, intent: 'Informational', cluster: 'Tutorial' },
+  { kw: 'workbench for pro shops', vol: 100, kd: 15, intent: 'Informational', cluster: 'Use Cases' },
+  { kw: 'workbench dimensions', vol: 100, kd: 15, intent: 'Informational', cluster: 'Metrics' },
+  { kw: 'workbench weight calculator', vol: 100, kd: 15, intent: 'Transactional', cluster: 'Tools' },
+  { kw: 'modular workbench vs fixed', vol: 100, kd: 15, intent: 'Informational', cluster: 'Use Cases' },
+  { kw: 'workbench accessories api', vol: 100, kd: 15, intent: 'Informational', cluster: 'Technical' },
 ]
 
 const SILO_TREE = {
-  pillar: { title: 'Instagram Analytics: Complete Guide', slug: '/blog/instagram-analytics', kw: 'instagram analytics', wc: '3,000-4,500' },
+  pillar: { title: 'Modular Workbench Guides: Complete Guide', slug: '/blog/modular-workbench-guides', kw: 'modular workbench', wc: '3,000-4,500' },
   categories: [
-    { name: 'Tutorials', icon: '📖', count: 3, articles: ['How to Use Instagram Analytics', 'How to Find Instagram Analytics', 'Instagram Analytics API Guide'] },
-    { name: 'Tools & Reviews', icon: '🔧', count: 4, articles: ['Best Tools 2026', 'Free Instagram Analytics', 'Iconosquare Review', 'Ninjalitics Review'] },
-    { name: 'Metrics & Data', icon: '📊', count: 3, articles: ['Metrics That Matter', 'Report Template', 'Engagement Rate Calculator'] },
-    { name: 'Use Cases', icon: '🎯', count: 2, articles: ['Analytics for Brands', 'Competitor Analysis'] },
+    { name: 'Tutorials', icon: '📖', count: 3, articles: ['How to Build a Modular Workbench', 'How to Set Up a Workshop', 'Workbench Accessories API Guide'] },
+    { name: 'Plans & Reviews', icon: '🔧', count: 4, articles: ['Best Workbenches 2026', 'Free Workbench Plans', 'Kreg Review', 'Rockler Review'] },
+    { name: 'Metrics & Data', icon: '📊', count: 3, articles: ['Dimensions That Matter', 'Workbench Plans PDF', 'Weight Calculator'] },
+    { name: 'Use Cases', icon: '🎯', count: 2, articles: ['Workbench for Pro Shops', 'Modular vs Fixed'] },
   ],
 }
 
 const ARTICLES = [
-  { r: 1, title: 'How to Use Instagram Analytics: Complete 2026 Guide', slug: '/how-to-use', kw: 'how to use instagram analytics', vol: 1000, kd: 15, wc: '2,500-3,000', intent: 'Informational', cat: 'Tutorials', wk: 1, h2s: ['Setting Up Instagram Professional Account', 'Navigating the Analytics Dashboard', 'Understanding Key Metrics', 'Tracking Growth Over Time', 'Exporting Reports'] },
-  { r: 2, title: 'Best Instagram Analytics Tools 2026 (Free & Paid)', slug: '/best-tools-2026', kw: 'best instagram analytics tools 2025', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Commercial', cat: 'Tools & Reviews', wk: 3, h2s: ['Top 7 Instagram Analytics Tools', 'Free vs Paid Comparison', 'Feature Matrix', 'Best for Small Business', 'Best for Agencies'] },
-  { r: 3, title: 'Instagram Analytics Report Template (Free Download)', slug: '/report-template', kw: 'instagram analytics report template', vol: 100, kd: 10, wc: '2,000-2,500', intent: 'Informational', cat: 'Metrics & Data', wk: 5, h2s: ['Monthly Report Template', 'Quarterly Report Template', 'Client Reporting Best Practices', 'KPIs to Include', 'Free Download'] },
-  { r: 4, title: 'Free Instagram Analytics Tools: 7 Best Options', slug: '/free-tools', kw: 'free instagram analytics', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Commercial', cat: 'Tools & Reviews', wk: 7, h2s: ['Native Instagram Insights', 'Celavii Free Tier', 'Later Analytics', 'Hootsuite Free', 'Squarelovin', 'Keyhole Free', 'Iconosquare Trial'] },
-  { r: 5, title: 'Instagram Engagement Rate Calculator + Formula', slug: '/engagement-rate-calculator', kw: 'instagram engagement rate calculator', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Transactional', cat: 'Metrics & Data', wk: 9, h2s: ['The Engagement Rate Formula', 'Industry Benchmarks', 'Calculator Tool', 'Improving Your Rate', 'Engagement Rate by Follower Count'] },
-  { r: 6, title: 'Iconosquare Review 2026: Pros, Cons & Alternatives', slug: '/iconosquare-review', kw: 'iconosquare instagram analytics', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Commercial', cat: 'Tools & Reviews', wk: 11, h2s: ['Iconosquare Features', 'Pricing Plans', 'Pros and Cons', 'Iconosquare vs Celavii', 'Best Alternatives'] },
-  { r: 7, title: 'Ninjalitics Review: Free Instagram Analytics Tool', slug: '/ninjalitics-review', kw: 'ninjalitics instagram analytics', vol: 100, kd: 15, wc: '1,500-2,000', intent: 'Commercial', cat: 'Tools & Reviews', wk: 13, h2s: ['What Is Ninjalitics', 'Free Features', 'Accuracy Analysis', 'Limitations', 'Better Alternatives'] },
-  { r: 8, title: 'Instagram Analytics Metrics That Actually Matter', slug: '/metrics-that-matter', kw: 'instagram analytics metrics', vol: 100, kd: 15, wc: '2,500-3,000', intent: 'Informational', cat: 'Metrics & Data', wk: 15, h2s: ['Reach vs Impressions', 'Engagement Rate', 'Follower Growth Rate', 'Story Completion Rate', 'Reel Performance Metrics', 'Profile Activity Metrics'] },
-  { r: 9, title: 'Instagram Analytics for Brands: What to Track', slug: '/for-brands', kw: 'instagram analytics for brands', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Informational', cat: 'Use Cases', wk: 17, h2s: ['Brand Awareness Metrics', 'Content Performance', 'Audience Demographics', 'Competitor Benchmarking', 'ROI Tracking'] },
-  { r: 10, title: 'Instagram Competitor Analysis: Spy on Rivals', slug: '/competitor-analysis', kw: 'instagram analytics competitor', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Informational', cat: 'Use Cases', wk: 19, h2s: ['Finding Competitor Accounts', 'Benchmarking Metrics', 'Content Strategy Analysis', 'Hashtag Research', 'Tools for Competitor Tracking'] },
-  { r: 11, title: 'How to Find Instagram Analytics (Step-by-Step)', slug: '/how-to-find', kw: 'how to find instagram analytics', vol: 100, kd: 15, wc: '1,500-2,000', intent: 'Informational', cat: 'Tutorials', wk: 21, h2s: ['Professional Account Setup', 'Mobile App Analytics', 'Desktop Analytics', 'Meta Business Suite', 'Third-Party Tools'] },
-  { r: 12, title: 'Instagram Analytics API: Developer Guide', slug: '/api-guide', kw: 'instagram analytics api', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Informational', cat: 'Tutorials', wk: 23, h2s: ['API Overview', 'Authentication Setup', 'Available Endpoints', 'Rate Limits', 'Building a Custom Dashboard'] },
+  { r: 1, title: 'How to Build a Modular Workbench: Complete 2026 Guide', slug: '/how-to-build', kw: 'how to build a modular workbench', vol: 1000, kd: 15, wc: '2,500-3,000', intent: 'Informational', cat: 'Tutorials', wk: 1, h2s: ['Choosing a Workbench Footprint', 'Frame Construction Basics', 'Top Surface Options', 'Fixturing and Accessory Mounts', 'Finishing and Maintenance'] },
+  { r: 2, title: 'Best Workbenches 2026 (Free & Paid Plans)', slug: '/best-workbenches-2026', kw: 'best workbenches 2026', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Commercial', cat: 'Plans & Reviews', wk: 3, h2s: ['Top 7 Modular Workbenches', 'Free vs Paid Plan Comparison', 'Feature Matrix', 'Best for Hobbyists', 'Best for Pro Shops'] },
+  { r: 3, title: 'Workbench Plans PDF (Free Download)', slug: '/workbench-plans-pdf', kw: 'workbench plans pdf', vol: 100, kd: 10, wc: '2,000-2,500', intent: 'Informational', cat: 'Metrics & Data', wk: 5, h2s: ['Bench-Only Plan Sheet', 'Full-Shop Layout Plan', 'Shop Build Best Practices', 'Dimensions to Include', 'Free Download'] },
+  { r: 4, title: 'Free Workbench Plans: 7 Best Options', slug: '/free-plans', kw: 'free workbench plans', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Commercial', cat: 'Plans & Reviews', wk: 7, h2s: ['Native Maker Mag Plans', 'Acme Starter Plan', 'Lee Valley Free Plans', 'Garage Journal Open Plans', 'Fine Woodworking Sketches', 'Rockler Starter Plan', 'Kreg Plan Library'] },
+  { r: 5, title: 'Workbench Weight Calculator + Formula', slug: '/weight-calculator', kw: 'workbench weight calculator', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Transactional', cat: 'Metrics & Data', wk: 9, h2s: ['The Load Formula', 'Capacity Benchmarks', 'Calculator Tool', 'Improving Stiffness', 'Capacity by Top Material'] },
+  { r: 6, title: 'Rockler Modular Workbench Review 2026: Pros, Cons & Alternatives', slug: '/rockler-review', kw: 'rockler modular workbench', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Commercial', cat: 'Plans & Reviews', wk: 11, h2s: ['Rockler Features', 'Pricing Plans', 'Pros and Cons', 'Rockler vs Acme', 'Best Alternatives'] },
+  { r: 7, title: 'Kreg Modular Workbench Review: Hobbyist-Grade Build', slug: '/kreg-review', kw: 'kreg modular workbench', vol: 100, kd: 15, wc: '1,500-2,000', intent: 'Commercial', cat: 'Plans & Reviews', wk: 13, h2s: ['What Is the Kreg System', 'Stock Features', 'Build Accuracy', 'Limitations', 'Better Alternatives'] },
+  { r: 8, title: 'Workbench Dimensions That Actually Matter', slug: '/dimensions-that-matter', kw: 'workbench dimensions', vol: 100, kd: 15, wc: '2,500-3,000', intent: 'Informational', cat: 'Metrics & Data', wk: 15, h2s: ['Working Height vs Knuckle Height', 'Bench Depth Tradeoffs', 'Top Thickness for Vibration', 'Stretcher Geometry', 'Accessory Rail Heights', 'Caster Clearance'] },
+  { r: 9, title: 'Workbench for Pro Shops: What to Spec', slug: '/for-pro-shops', kw: 'workbench for pro shops', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Informational', cat: 'Use Cases', wk: 17, h2s: ['Production-Floor Layout', 'Top Material Selection', 'Vise Mounting Strategy', 'Competitor Bench Benchmarking', 'ROI Tracking'] },
+  { r: 10, title: 'Modular vs Fixed Workbench: Build Comparison', slug: '/competitor-analysis', kw: 'modular workbench vs fixed', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Informational', cat: 'Use Cases', wk: 19, h2s: ['When Modular Wins', 'Cost-of-Ownership Breakdown', 'Reconfiguration Strategy', 'Long-Term Stiffness Trade-Offs', 'Tools for Bench Layout Planning'] },
+  { r: 11, title: 'How to Set Up a Workshop (Step-by-Step)', slug: '/how-to-set-up', kw: 'how to set up a workshop', vol: 100, kd: 15, wc: '1,500-2,000', intent: 'Informational', cat: 'Tutorials', wk: 21, h2s: ['Shop Layout Basics', 'Power and Lighting', 'Dust Collection', 'Bench Placement', 'Tool Inventory'] },
+  { r: 12, title: 'Workbench Accessories API: Developer Guide', slug: '/api-guide', kw: 'workbench accessories api', vol: 100, kd: 15, wc: '2,000-2,500', intent: 'Informational', cat: 'Tutorials', wk: 23, h2s: ['API Overview', 'Authentication Setup', 'Available Endpoints', 'Rate Limits', 'Building a Custom Workbench Configurator'] },
 ]
 
 const CANNIBALIZATION = {
@@ -94,28 +94,28 @@ const SCHEDULE = {
   articles_per_week: 1,
   total_articles: 12,
   phases: [
-    { name: 'Foundation', weeks: '1-6', articles: ['How to Use IG Analytics', 'Best Tools 2026', 'Report Template'], focus: 'Publish pillar + high-volume tutorials' },
-    { name: 'Expansion', weeks: '7-14', articles: ['Free Tools', 'Engagement Calculator', 'Iconosquare Review', 'Ninjalitics Review'], focus: 'Tools & reviews for commercial intent' },
-    { name: 'Authority', weeks: '15-24', articles: ['Metrics That Matter', 'For Brands', 'Competitor Analysis', 'How to Find', 'API Guide'], focus: 'Depth content + long-tail' },
+    { name: 'Foundation', weeks: '1-6', articles: ['How to Build a Modular Workbench', 'Best Workbenches 2026', 'Workbench Plans PDF'], focus: 'Publish pillar + high-volume tutorials' },
+    { name: 'Expansion', weeks: '7-14', articles: ['Free Plans', 'Weight Calculator', 'Rockler Review', 'Kreg Review'], focus: 'Plans & reviews for commercial intent' },
+    { name: 'Authority', weeks: '15-24', articles: ['Dimensions That Matter', 'For Pro Shops', 'Modular vs Fixed', 'How to Set Up', 'API Guide'], focus: 'Depth content + long-tail' },
   ],
 }
 
 const INTERLINKS = [
-  { from: 'How to Use (#1)', to: 'Metrics (#8)', anchor: 'key metrics to track' },
-  { from: 'How to Use (#1)', to: 'Report Template (#3)', anchor: 'build your first report' },
-  { from: 'Best Tools (#2)', to: 'Iconosquare (#6)', anchor: 'Iconosquare review' },
-  { from: 'Best Tools (#2)', to: 'Free Tools (#4)', anchor: 'free alternatives' },
-  { from: 'For Brands (#9)', to: 'Engagement Calc (#5)', anchor: 'calculate engagement rate' },
-  { from: 'Competitor (#10)', to: 'Metrics (#8)', anchor: 'metrics that matter' },
-  { from: 'How to Find (#11)', to: 'How to Use (#1)', anchor: 'complete analytics guide' },
-  { from: 'API Guide (#12)', to: 'Engagement Calc (#5)', anchor: 'engagement rate formula' },
+  { from: 'How to Build (#1)', to: 'Dimensions (#8)', anchor: 'key dimensions to know' },
+  { from: 'How to Build (#1)', to: 'Workbench Plans PDF (#3)', anchor: 'download a starter plan' },
+  { from: 'Best Workbenches (#2)', to: 'Rockler (#6)', anchor: 'Rockler workbench review' },
+  { from: 'Best Workbenches (#2)', to: 'Free Plans (#4)', anchor: 'free alternatives' },
+  { from: 'For Pro Shops (#9)', to: 'Weight Calc (#5)', anchor: 'calculate workbench load' },
+  { from: 'Modular vs Fixed (#10)', to: 'Dimensions (#8)', anchor: 'dimensions that matter' },
+  { from: 'How to Set Up (#11)', to: 'How to Build (#1)', anchor: 'complete workbench guide' },
+  { from: 'API Guide (#12)', to: 'Weight Calc (#5)', anchor: 'workbench load formula' },
 ]
 
 const PRODUCT_LINKS = [
-  { from: 'How to Use (#1)', to: '/features/influencer-analytics', cta: 'See how Celavii tracks these automatically' },
-  { from: 'Best Tools (#2)', to: '/features/influencer-analytics', cta: 'Try Celavii analytics free' },
-  { from: 'For Brands (#9)', to: '/solutions/brands', cta: 'Built for brand marketing teams' },
-  { from: 'Engagement Calc (#5)', to: '/pricing', cta: 'Start free with Celavii' },
+  { from: 'How to Build (#1)', to: '/features/modular-workbench', cta: 'See how Acme ships modular workbenches' },
+  { from: 'Best Workbenches (#2)', to: '/features/modular-workbench', cta: 'Try the Acme starter workbench' },
+  { from: 'For Pro Shops (#9)', to: '/solutions/pro-shops', cta: 'Built for professional shops' },
+  { from: 'Weight Calc (#5)', to: '/pricing', cta: 'Start with the Acme starter kit' },
 ]
 
 const PROJECTION = [
@@ -134,7 +134,7 @@ const PW = ({ children, pg, noHF = false }: { children: React.ReactNode; pg: num
     <div className="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-20 -mr-32 -mt-32 print:hidden" />
     <div className="flex flex-col h-full relative z-10">
       {!noHF && <div className="mb-3 flex justify-between items-center text-[7px] font-bold text-gray-400 uppercase tracking-[0.15em] border-b border-gray-100 pb-3">
-        <div className="flex items-center gap-2"><div className="w-5 h-5 bg-blue-600 rounded flex items-center justify-center"><span className="text-[10px] font-black text-white">C</span></div><span className="text-gray-500">{BRAND.name}</span><span className="text-gray-300">|</span><span>Content Cluster Plan</span></div>
+        <div className="flex items-center gap-2"><div className="w-5 h-5 bg-blue-600 rounded flex items-center justify-center"><span className="text-[10px] font-black text-white">A</span></div><span className="text-gray-500">{BRAND.name}</span><span className="text-gray-300">|</span><span>Content Cluster Plan</span></div>
         <div>Confidential — {BRAND.date}</div>
       </div>}
       {children}
@@ -152,7 +152,7 @@ export default function ContentClusterReport() {
     <div className="min-h-screen bg-gradient-to-br from-slate-100 to-gray-50">
       <header className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 print:hidden shadow-sm">
         <div className="max-w-[8.5in] mx-auto px-8 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-6"><div className="flex items-center gap-2 text-gray-500"><FileText className="w-4 h-4" /><span className="text-sm font-semibold">Documents</span></div><div className="h-4 w-[1px] bg-gray-200" /><div className="flex items-center gap-2"><div className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center"><span className="text-white font-bold text-xs">C</span></div><span className="text-sm font-bold">Content Cluster — {TOPIC.primary}</span></div></div>
+          <div className="flex items-center gap-6"><div className="flex items-center gap-2 text-gray-500"><FileText className="w-4 h-4" /><span className="text-sm font-semibold">Documents</span></div><div className="h-4 w-[1px] bg-gray-200" /><div className="flex items-center gap-2"><div className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center"><span className="text-white font-bold text-xs">A</span></div><span className="text-sm font-bold">Content Cluster — {TOPIC.primary}</span></div></div>
           <button onClick={() => window.print()} className="flex items-center gap-2 px-6 py-2 bg-gray-900 text-white text-sm font-bold rounded-xl hover:bg-black transition-all shadow-lg active:scale-95"><Printer className="w-4 h-4" />Download PDF</button>
         </div>
       </header>
@@ -163,7 +163,7 @@ export default function ContentClusterReport() {
   <div className="h-full flex flex-col relative -m-[0.4in] p-[0.4in]">
     <div className="space-y-5 relative z-10">
       <div className="flex items-start justify-between">
-        <div className="flex items-center gap-4"><div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl print:shadow-none bg-gradient-to-br from-blue-600 to-cyan-500"><span className="text-white font-black text-2xl">C</span></div><div><div className="text-xl font-black tracking-tighter text-gray-900 uppercase">{BRAND.name}</div><div className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em]">{BRAND.tagline}</div></div></div>
+        <div className="flex items-center gap-4"><div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl print:shadow-none bg-gradient-to-br from-blue-600 to-cyan-500"><span className="text-white font-black text-2xl">A</span></div><div><div className="text-xl font-black tracking-tighter text-gray-900 uppercase">{BRAND.name}</div><div className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em]">{BRAND.tagline}</div></div></div>
         <div className="text-right text-[10px] text-gray-400 font-medium"><div>{BRAND.date}</div><div>Prepared for {BRAND.preparedFor}</div></div>
       </div>
       <div className="pt-4">
@@ -262,7 +262,7 @@ export default function ContentClusterReport() {
 </PW>
 
 <PW pg={3}>
-  <SH title="Article Briefs (7-12)" sub="Continued — tools reviews, use cases, and technical content" icon={BookOpen} />
+  <SH title="Article Briefs (7-12)" sub="Continued — reviews, use cases, and technical content" icon={BookOpen} />
   <div className="space-y-2">
     {ARTICLES.slice(6, 12).map(a => (
       <div key={a.r} className="bg-white rounded-xl border border-gray-200 p-2.5 shadow-sm print:shadow-none">

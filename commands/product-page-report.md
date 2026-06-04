@@ -32,8 +32,8 @@ TIME:   ~45-75 minutes (fully autonomous)
 COST:   ~$2.50 (8-12 Apify calls)
 
 EXAMPLES:
-  /product-page-report https://maxkickusa.com/products/zyn-cool-mint
-  /product-page-report https://example.com/products/widget zyn.com rogue.com
+  /product-page-report https://acme.com/products/modular-workbench-starter
+  /product-page-report https://example.com/products/widget rockler.com rogue.com
 ```
 
 ## Trigger
@@ -48,7 +48,7 @@ If invoked with **no URL argument**, ask questions **one at a time**:
 
 **Q1:**
 ```
-What product page URL should I review? (e.g. https://maxkickusa.com/products/zyn-cool-mint)
+What product page URL should I review? (e.g. https://acme.com/products/modular-workbench-starter)
 ```
 
 **Q2 (optional):**
@@ -78,10 +78,10 @@ If the URL was provided as an argument, skip the questions and start immediately
 
 | Input | Required | Default | Example |
 |-------|----------|---------|---------|
-| URL | Yes | — | `https://maxkickusa.com/products/nicotine-pouches` |
-| Competitors | No | Auto-discover via Ahrefs | `zyn.com rogue-nicotine.com` |
-| Primary keyword | No | Infer from page | `nicotine pouches` |
-| Project name | No | Derive from domain | `max-kick` |
+| URL | Yes | — | `https://acme.com/products/modular-workbench` |
+| Competitors | No | Auto-discover via Ahrefs | `rockler.com leevalley.com` |
+| Primary keyword | No | Infer from page | `modular workbench` |
+| Project name | No | Derive from domain | `acme` |
 
 ## Execution Pipeline
 

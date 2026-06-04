@@ -17,7 +17,7 @@ If the first argument is `help`, print this block verbatim and stop:
 USAGE:  /keyword-opportunities <domain> [competitor1 competitor2 ...]
 
 INPUTS:
-  domain        (required)  Target website (e.g. maxkickusa.com)
+  domain        (required)  Target website (e.g. acme.com)
   competitors   (optional)  Competitor domains (auto-discovered if omitted)
 
 OUTPUT:
@@ -36,7 +36,7 @@ TIME:   ~20-30 minutes (fully autonomous)
 COST:   ~$1.25 (5-8 Apify calls)
 
 EXAMPLES:
-  /keyword-opportunities maxkickusa.com
+  /keyword-opportunities acme.com
   /keyword-opportunities acme.com aspire.io creatoriq.com
 ```
 
@@ -74,8 +74,8 @@ If the domain was provided as an argument, skip the question and start immediate
 
 | Input | Required | Default | Example |
 |-------|----------|---------|---------|
-| Domain | Yes | — | `maxkickusa.medusajs.site` |
-| Competitors | No | Auto-discover via Ahrefs | `zyn.com rogue-nicotine.com` |
+| Domain | Yes | — | `acme.medusajs.site` |
+| Competitors | No | Auto-discover via Ahrefs | `rockler.com leevalley.com` |
 
 ## Process
 

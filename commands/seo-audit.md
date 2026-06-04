@@ -36,7 +36,7 @@ COST:   ~$0.75 (2-4 Apify calls + free tools)
 
 EXAMPLES:
   /seo-audit acme.com
-  /seo-audit https://maxkickusa.com --focus technical
+  /seo-audit https://acme.com --focus technical
 ```
 
 ## Trigger

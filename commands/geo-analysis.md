@@ -33,7 +33,7 @@ COST:   FREE (web_fetch + curl + web_search only)
 
 EXAMPLES:
   /geo-analysis acme.com
-  /geo-analysis https://maxkickusa.com --focus chatgpt
+  /geo-analysis https://acme.com --focus chatgpt
 ```
 
 ## Trigger

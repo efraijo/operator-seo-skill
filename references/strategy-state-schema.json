@@ -13,11 +13,11 @@
     },
     "domain": {
       "type": "string",
-      "description": "Target domain (e.g. 'modash.io', 'maxkickusa.com')"
+      "description": "Target domain (e.g. 'acme.com')"
     },
     "project": {
       "type": "string",
-      "description": "Project slug used in file paths (e.g. 'max-kick')"
+      "description": "Project slug used in file paths (e.g. 'acme')"
     },
     "created": {
       "type": "string",

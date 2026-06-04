@@ -1,6 +1,6 @@
 ---
 name: blog-audio
-description: Generate podcast-style audio versions of published blog posts using Gemini 3.1 Flash TTS (default) or MiniMax TTS.
+description: Generate podcast-style audio versions of published blog posts using Gemini Flash TTS or MiniMax via Replicate (both production providers, ~$0.50 per audio typical).
 user-invocable: true
 metadata:
   {
@@ -15,14 +15,16 @@ metadata:
 
 # blog-audio
 
-Generate podcast-style audio versions of Acme blog posts. Creates a two-host conversational discussion using **Gemini 3.1 Flash TTS** (default, with audio-tag annotation for expressive delivery) or **MiniMax Speech 2.8 TTS** (legacy provider, for voice-cloning workflows).
+Generate podcast-style audio versions of your blog posts. Creates a two-host conversational discussion using either **Gemini Flash TTS** (with audio-tag annotation for expressive delivery) or **MiniMax Speech 2.8 TTS via Replicate** (for voice-cloning workflows). Both are production providers — pick the one that fits the post; cost runs ~$0.50 per audio typical (varies by length).
 
 ## Provider Architecture
 
+Both providers are production. Choose based on the workflow you want.
+
 | Provider | Pipeline | Use when |
 |---|---|---|
-| `gemini` (default) | MDX → Gemini 3.1 Pro (dialogue) → annotator (tags) → Gemini 3.1 Flash TTS → mp3 | Standard 2-host conversational podcast |
-| `minimax` | podcastfy (dialogue + TTS via Replicate) → mp3 | Voice cloning, or A/B comparison |
+| `gemini` | MDX → Gemini 3.1 Pro (dialogue) → annotator (tags) → Gemini Flash TTS → mp3 | Standard 2-host conversational podcast with expressive audio tags |
+| `minimax` | podcastfy (dialogue + TTS via Replicate) → mp3 | Voice cloning, custom voices, or A/B comparison |
 
 The Gemini path uses a pluggable annotator. Today: `gemini-3.1-pro`. Future: `deepseek-v4-pro` for comparison. Tag vocabulary is curated in `scripts/tag_vocabulary.md`.
 
@@ -38,7 +40,7 @@ Audio generation is **NOT automated**. It requires explicit user approval before
 ## Quick Start
 
 ```bash
-# Default: Gemini 3.1 Flash TTS with Gemini 3.1 Pro tag annotation
+# Gemini Flash TTS with Gemini 3.1 Pro tag annotation
 uv run {baseDir}/scripts/generate_blog_audio.py \
   --post engagement-rate-calculator \
   --project acme
@@ -49,7 +51,7 @@ uv run {baseDir}/scripts/generate_blog_audio.py \
   --project acme \
   --dry-run
 
-# Force MiniMax (legacy / voice cloning)
+# MiniMax via Replicate (voice cloning / alternate provider)
 uv run {baseDir}/scripts/generate_blog_audio.py \
   --post engagement-rate-calculator \
   --project acme \
@@ -106,7 +108,7 @@ This skill is invoked **after** a blog post passes the critic review and is publ
 
 ```
 Blog post "{slug}" is ready for audio generation.
-Generate podcast version? (requires ~$0.02 API cost)
+Generate podcast version? (requires ~$0.50 API cost, varies by length)
 [Y/N]
 ```
 
@@ -123,36 +125,38 @@ Keys are loaded from `~/.openclaw/.env` or environment.
 
 ## Cost Estimate
 
-### Gemini path (default)
+Both providers run **~$0.50 per audio typical** (varies by post length). Standard 3–5 min episode lands around $0.50; longform/pillar episodes (10–15 min) scale up roughly linearly. The dialogue-generation step is negligible on either path — TTS dominates the bill.
+
+### Gemini path
 | Component | Cost |
 |-----------|------|
 | Dialogue generation (Gemini 3.1 Pro) | ~$0.005 |
 | Tag annotation (Gemini 3.1 Pro) | ~$0.005 |
-| TTS (Gemini 3.1 Flash TTS, ~3 min) | ~$0.02 |
-| **Total per post** | **~$0.03** |
+| TTS (Gemini Flash TTS, ~3 min) | ~$0.50 typical |
+| **Total per post** | **~$0.50** |
 
-### MiniMax path (legacy)
+### MiniMax path (via Replicate)
 | Component | Cost |
 |-----------|------|
 | Dialogue generation (Gemini Flash via podcastfy) | ~$0.001 |
-| TTS (MiniMax Turbo, ~3 min) | ~$0.01–0.02 |
-| **Total per post** | **~$0.02** |
+| TTS (MiniMax Speech 2.8 via Replicate, ~3 min) | ~$0.50 typical |
+| **Total per post** | **~$0.50** |
 
-## Brand Vibe: "Smart Casual"
+## Brand Vibe: "Smart Casual" (example — Acme)
 
-The audio follows Acme's brand positioning:
+The audio follows the project's brand positioning. Example using Acme (the modular-workshop-tools brand in `examples/`):
 
 | Attribute | Implementation |
 |-----------|----------------|
 | **Tone** | Confident but conversational |
-| **Target** | CMO-level marketing professionals |
+| **Target** | Working makers and shop owners |
 | **Feel** | Like a smart podcast you'd listen to on your commute |
 | **Style** | Data-driven with occasional light moments |
 | **Focus** | Insights over hype |
 
-The Gemini prompt is configured to:
-- **Always open with the exact phrase**: `"Welcome to the Creator Intelligence Podcast."` (verbatim, no paraphrasing)
-- **Never say "Acme"** — the TTS mispronounces the brand. Source-content references to the platform are rewritten as "the platform" or "our analytics platform".
+The Gemini prompt is configured (per project) to:
+- **Always open with an exact, fixed cold-open phrase** (e.g. `"Welcome to the Acme Workshop Podcast."`) — verbatim, no paraphrasing
+- **Avoid saying the brand name in narration** if the TTS mispronounces it. Source-content references to the platform can be rewritten as "the platform" or generic equivalents.
 - Avoid speaker labels ("Person 1", "Person 2")
 - Avoid overly formal academic tone
 - Avoid generic AI filler phrases

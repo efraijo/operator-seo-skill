@@ -43,8 +43,8 @@ See [`references/seo-rubric.md`](../references/seo-rubric.md) for point weights.
 ### Step 0 — Load project config
 
 Identify the project the draft belongs to (look at the path: posts under
-`projects/acme/` use `configs/acme.json`; under `projects/max-kick/`
-use `configs/max-kick.json`; etc.). Default: `configs/acme.json`.
+`projects/acme/` use `configs/acme.json`; under `projects/your-project/`
+use `configs/your-project.json`; etc.). Default: `configs/acme.json`.
 
 The config encodes per-project rules:
 - Which frontmatter fields the platform **auto-generates** (so they should NOT

@@ -35,7 +35,7 @@ COST:   ~$1.00 (3-5 Apify calls + free tools)
 
 EXAMPLES:
   /deep-audit acme.com
-  /deep-audit maxkickusa.com zyn.com rogue-nicotine.com
+  /deep-audit acme.com rockler.com leevalley.com
 ```
 
 ## Trigger

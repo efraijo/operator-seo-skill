@@ -289,15 +289,13 @@ Run the Author Validation Gate from `eeat-signals.md` BEFORE writing frontmatter
 3. Must be verifiable (LinkedIn, company page, or professional profile)
 4. `/author/{slug}` page must exist or be scheduled for creation
 5. Author photo must be real (not placeholder)
-6. **Use author ID (slug), NOT display name** — e.g., `elioth-fraijo`, not `"Elioth Fraijo"`
+6. **Use author ID (slug), NOT display name** — e.g., `acme-team`, not `"Acme Team"`
 
-**Valid author IDs** (from production `authors.json`):
-- `elioth-fraijo` — Elioth S. Fraijo (default for all blog content)
-- `moiz-punjwani` — Moiz Punjwani
-- `acme-team` — Acme Team (use only when no named author applies)
+**Valid author IDs** (example — from project `authors.json`):
+- `acme-team` — Acme Team (default fallback when no named author applies)
+- `max-eisenhardt`, `alex-rivera`, `jordan-chen` — sample named-author IDs
 
-**⛔ DEPRECATED author IDs — do NOT use:**
-- `max-eisenhardt`, `alex-rivera`, `jordan-chen` — these were SEO spec personas that were never deployed to production. Using them will fail the author validation gate.
+Add or remove IDs to match the production author roster for your project. The validation gate will reject any ID not in the project's `authors.json`.
 
 **If no valid author is available**, use: `author: acme-team` with AI-assisted disclosure (see `eeat-signals.md`).
 
@@ -314,7 +312,7 @@ title: "Question-format title with primary keyword"
 slug: your-article-slug
 description: "150-160 character meta description. Primary keyword near the start."
 date: "YYYY-MM-DD"
-author: elioth-fraijo
+author: acme-team
 silo: ai-workflows
 coverImage: "PLACEHOLDER: Descriptive scene for asset agents — colors, mood, key visual elements"
 coverImageAlt: "Descriptive alt text for the cover image — include topic keywords naturally"
@@ -344,7 +342,7 @@ lastUpdated: "YYYY-MM-DD"
 - `network-intelligence` — social mentions, leads, community mapping
 - `industry` — market trends, predictions, thought leadership
 
-**Author** must be a valid production ID (see step 5a). Default: `elioth-fraijo`.
+**Author** must be a valid production ID (see step 5a). Default: `acme-team`.
 
 #### 5c. TL;DR Box
 
@@ -586,7 +584,7 @@ Before delivering, verify ALL gates. **If any ⛔ gate fails, fix before deliver
 21. **No "About the Author" section** — auto-rendered from `authors.json`
 22. **No H1 heading** (`# Title`) — title comes from frontmatter
 23. **No editorial markers** in final output: `[UNIQUE INSIGHT]`, `[ORIGINAL DATA]`, `[PERSONAL EXPERIENCE]`, `[INTERNAL-LINK: ...]`
-24. **Author is a valid production ID** (e.g., `elioth-fraijo`), not a display name or deprecated persona
+24. **Author is a valid production ID** (e.g., `acme-team`), not a display name or deprecated persona
 25. **No auto-generated frontmatter fields**: `ogImage`, `twitterCard`, `canonicalUrl`, `category`
 26. `<CitationCapsule>` and `<FAQItem>` contain **plain text only** (no markdown)
 27. **TL;DR uses `> **TL;DR:**` blockquote format** — NOT a `<TLDR>` component

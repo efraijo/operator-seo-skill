@@ -1203,8 +1203,8 @@ def main():
     # Add v2.1 mode indicator to output
     result['v21_mode'] = v21_mode
 
-    # Phase 1 (seo-strategy/v2): auto-submit on publish
-    # See ~/dev/openclaw/.system/features/seo-strategy/v2/IMPLEMENTATION.md §1.3.5 + UC-1
+    # Phase 1: auto-submit on publish
+    # See ARCHITECTURE.md §1.3.5 + UC-1 for context
     if args.publish:
         readiness = result.get('readiness', result.get('post_fix_readiness', ''))
         if readiness in ('READY', 'OK'):

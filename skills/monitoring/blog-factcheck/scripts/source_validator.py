@@ -33,7 +33,7 @@ except ImportError:  # script can still run standalone
     load_config = None  # type: ignore
 
 # Curated industry Tier 1 — peer-reviewed / primary platform / IMH.
-# Per-project first-party domains (e.g. acme.com, max-kick.com) are added
+# Per-project first-party domains (e.g. acme.com, your-project.com) are added
 # at runtime from `.seo-config.json#tier_1_first_party`.
 INDUSTRY_TIER_1 = {
     # Peer-reviewed / academic

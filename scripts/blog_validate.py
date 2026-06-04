@@ -39,7 +39,7 @@ BANNED_FRONTMATTER = [
 ]
 
 VALID_AUTHOR_IDS = [
-    'max-eisenhardt', 'alex-rivera', 'jordan-chen', 'elioth-fraijo', 'acme-team',
+    'max-eisenhardt', 'alex-rivera', 'jordan-chen', 'acme-team',
 ]
 
 VALID_SILOS = [

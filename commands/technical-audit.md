@@ -36,7 +36,7 @@ COST:   ~$0.25 (1 Apify call + free tools)
 
 EXAMPLES:
   /technical-audit acme.com
-  /technical-audit https://maxkickusa.com --focus security
+  /technical-audit https://acme.com --focus security
 ```
 
 ## Trigger

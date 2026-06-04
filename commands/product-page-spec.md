@@ -34,7 +34,7 @@ TIME:   ~10-15 minutes
 COST:   ~$0.50 (1-2 Apify calls)
 
 EXAMPLES:
-  /product-page-spec https://maxkickusa.com/products/zyn-cool-mint
+  /product-page-spec https://acme.com/products/modular-workbench-starter
   /product-page-spec example.com/products/widget-pro
 ```
 
@@ -49,7 +49,7 @@ User runs `/product-page-spec {url}` or asks for "product page spec", "product S
 If invoked with **no URL argument**, ask before starting:
 
 ```
-What product page URL should I create an SEO spec for? (e.g. https://maxkickusa.com/products/zyn-cool-mint)
+What product page URL should I create an SEO spec for? (e.g. https://acme.com/products/modular-workbench-starter)
 ```
 
 Then confirm and start:
@@ -63,9 +63,9 @@ If the URL was provided as an argument, skip the question and start immediately.
 
 | Input | Required | Default | Example |
 |-------|----------|---------|---------|
-| URL or product path | Yes | — | `maxkickusa.com/products/nicotine-pouches` |
-| Primary keyword | No | Infer from page | `nicotine pouches` |
-| Competitors | No | Auto-discover via Ahrefs | `zyn.com rogue-nicotine.com` |
+| URL or product path | Yes | — | `acme.com/products/nicotine-pouches` |
+| Primary keyword | No | Infer from page | `modular workbench` |
+| Competitors | No | Auto-discover via Ahrefs | `rockler.com leevalley.com` |
 
 ## Process
 

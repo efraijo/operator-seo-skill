@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added — Blog pipeline merge (2026-05-29)
 - **19 blog sub-skills** merged into existing category structure: `blog-orchestrator` (+ orchestrator), `blog-strategy`/`blog-calendar`/`blog-strategy-progress` (+ strategy), `blog-write`/`blog-rewrite`/`blog-outline`/`blog-brief` (+ content), `blog-audit`/`blog-analyze`/`blog-seo-check` (+ audits), `blog-schema`/`blog-chart`/`blog-geo` (+ technical), `blog-google`/`blog-factcheck`/`blog-cannibalization` (+ monitoring), `blog-repurpose` (+ reporting)
-- **New `audio/` category** with `blog-audio` (Gemini 3.1 Pro dialogue + Flash TTS pipeline)
+- **New `audio/` category** with `blog-audio` (Gemini Flash TTS or MiniMax via Replicate, ~$0.50 per audio typical)
 - **`agents/` directory** at repo root — 5 leaf-agent personalities (researcher, writer, rewriter, SEO, reviewer) the blog-orchestrator spawns into
 - **`references/blog/`** — 15 content-specific reference docs (quality-scoring, eeat-signals, geo-optimization, content-rules, schema-stack, platform-guides, distribution-playbook, internal-linking, visual-media, ai-crawler-guide, etc.)
 - **`templates/blog/`** — 12 content templates (how-to, listicle, case-study, comparison, pillar-page, product-review, thought-leadership, roundup, tutorial, news-analysis, data-research, faq-knowledge)

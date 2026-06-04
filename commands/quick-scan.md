@@ -31,7 +31,7 @@ COST:   FREE (web_fetch + curl only)
 
 EXAMPLES:
   /quick-scan https://acme.com
-  /quick-scan https://maxkickusa.com/products/zyn
+  /quick-scan https://acme.com/products/zyn
 ```
 
 ## Trigger
