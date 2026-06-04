@@ -23,14 +23,14 @@ import time
 from typing import Optional
 
 # B8 retrofit: per-project config dir from .seo-config.json (universal).
-# Falls back to ~/.config/openclaw-seo if no project config found.
+# Falls back to ~/.config/seo-skill if no project config found.
 try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from project_config import load_config as _load_cfg
     _cfg = _load_cfg()
-    _CACHE = _cfg.get("cache_dir") or os.path.expanduser("~/.config/openclaw-seo")
+    _CACHE = _cfg.get("cache_dir") or os.path.expanduser("~/.config/seo-skill")
 except Exception:
-    _CACHE = os.path.expanduser("~/.config/openclaw-seo")
+    _CACHE = os.path.expanduser("~/.config/seo-skill")
 
 CONFIG_PATH = os.path.join(_CACHE, "google-api.json")
 TOKEN_PATH = os.path.join(_CACHE, "oauth-token.json")

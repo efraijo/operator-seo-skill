@@ -22,11 +22,11 @@ Recommended: a project directory with a `.seo-config.json` at the root (the skil
 
 ```bash
 # Option A: as a global Claude Code skill
-git clone https://github.com/your-org/operator-seo-skill ~/.claude/skills/seo
+git clone https://github.com/efraijo/operator-seo-skill ~/.claude/skills/seo
 
 # Option B: as a project-scoped skill
 cd /path/to/your/project
-git clone https://github.com/your-org/operator-seo-skill .claude/skills/seo
+git clone https://github.com/efraijo/operator-seo-skill .claude/skills/seo
 ```
 
 Verify Claude Code sees it:

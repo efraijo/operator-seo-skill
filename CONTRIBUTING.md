@@ -12,7 +12,7 @@ Thanks for your interest. This pack is open to PRs that improve the orchestrator
 
 3. **Cite tool outputs in claims.** Sub-skills must reference the file or tool call that supports any analytical statement. "The title is too long" → "The title is 73 chars (`raw/firecrawl-homepage.json:l8`); quality-gates.md caps at 60."
 
-4. **Multi-tenant by default.** New scripts must read paths from `scripts/project_config.py` and credentials from `$SEO_ENV_FILE` (or `~/.config/<slug>-seo/`). No hardcoded domains, no hardcoded `~/.openclaw/.env`, no slug-baked cache dirs.
+4. **Multi-tenant by default.** New scripts must read paths from `scripts/project_config.py` and credentials from `$SEO_ENV_FILE` (or `~/.config/<slug>-seo/`). No hardcoded domains, no hardcoded `~/.config/seo-skill/.env`, no slug-baked cache dirs.
 
 ---
 
@@ -109,7 +109,7 @@ This is intentionally a high bar. To change `references/constitution.md`:
 ## PR checklist
 
 - [ ] No hardcoded domains, slugs, or absolute paths
-- [ ] No `~/.openclaw/.env` references (use `$SEO_ENV_FILE`)
+- [ ] No `~/.config/seo-skill/.env` references (use `$SEO_ENV_FILE`)
 - [ ] New env vars documented in `.env.example` + `INSTALL.md`
 - [ ] New sub-skills routed from `skills/orchestrator/seo-orchestrator/SKILL.md`
 - [ ] New sub-skill placed in an existing category under `skills/` (or new category justified in PR)

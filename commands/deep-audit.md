@@ -97,7 +97,7 @@ If the domain was provided as an argument, skip the question and start immediate
 | 14 | web_search (keywords) | `web_search({ query: "{target keywords}" })` | Keyword rankings + SERP features |
 | 15 | Status code sweep | `curl -sL -o /dev/null -w "%{http_code}" {key_pages}` | Per-page health check |
 
-### Optional: Competitive Intelligence (requires APIFY_API_TOKEN in ~/.openclaw/.env)
+### Optional: Competitive Intelligence (requires APIFY_API_TOKEN in ~/.config/seo-skill/.env)
 
 If competitors are provided or can be inferred, also run:
 

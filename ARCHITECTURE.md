@@ -126,7 +126,7 @@ State persists across phases in a JSON file conforming to [references/strategy-s
 
 For Phase 2 (Discover) the orchestrator spawns N parallel sub-agents — one per data source (Apify-Ahrefs, Apify-Semrush, GSC, CrUX, Firecrawl) — running concurrently.
 
-Constitution Article 8 mandates that any critic pass be run by a different model than the generator. In the live pipeline this is **enforced inline within phases** — the test plan spawns a critic-model agent to grade Plan output — not via a separate `seo-critic` agent in `openclaw.json`. If you're composing this into your own system and want stricter enforcement, define a dedicated critic agent or add a hook that fails the phase when generator and critic models match.
+Constitution Article 8 mandates that any critic pass be run by a different model than the generator. In the live pipeline this is **enforced inline within phases** — the test plan spawns a critic-model agent to grade Plan output — not via a separate `seo-critic` agent in your host's agent manifest. If you're composing this into your own system and want stricter enforcement, define a dedicated critic agent or add a hook that fails the phase when generator and critic models match.
 
 The spawn pattern is documented in `skills/orchestrator/seo-orchestrator/SKILL.md` and exercised in `TEST-PLAN.md` under each phase's "Spawn directive."
 

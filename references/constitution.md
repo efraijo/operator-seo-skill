@@ -61,7 +61,7 @@ Indexing API submissions ALWAYS run in dry-run mode first. The dry-run output (t
 
 ## Article 8 — Cross-Model Critic for Quality Gates
 
-The Generator (DeepSeek V4 Pro — SEO / Gemini 3 Flash — volume) and Critic (GPT-5.4 Quality Critic) MUST be different models. Same-model self-critique = false agreement. Reference: Self-Refine + AI-slop literature in [`docs/frameworks.md § 11`](../../../.system/features/seo-strategy/v2/docs/frameworks.md). Non-negotiable.
+The Generator (DeepSeek V4 Pro — SEO / Gemini 3 Flash — volume) and Critic (GPT-5.4 Quality Critic) MUST be different models. Same-model self-critique = false agreement. Reference: Self-Refine + AI-slop literature (see [`ARCHITECTURE.md`](../ARCHITECTURE.md) §11 for the citations). Non-negotiable.
 
 ## Article 9 — Hard Iteration Cap (3)
 

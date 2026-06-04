@@ -10,7 +10,7 @@ Usage:
 
 Output: JSON with baseline ID, timestamp, and captured elements.
 Storage: <cache_dir from .seo-config.json>/drift/baselines.db
-         (default ~/.config/openclaw-seo/drift/baselines.db)
+         (default ~/.config/seo-skill/drift/baselines.db)
 """
 
 import argparse
@@ -33,7 +33,7 @@ sys.path.insert(0, SCRIPTS_DIR)
 from google_auth import validate_url  # noqa: E402
 
 # B8 retrofit: per-project cache_dir from .seo-config.json (universal).
-# Falls back to ~/.config/openclaw-seo/drift if no project config found.
+# Falls back to ~/.config/seo-skill/drift if no project config found.
 try:
     from project_config import load_config as _load_cfg
 except ImportError:
@@ -43,10 +43,10 @@ except ImportError:
 def get_db_path(project_root: str | None = None) -> str:
     """Resolve drift DB path from project config. Universal (multi-tenant)."""
     if _load_cfg is None:
-        cache = os.path.expanduser("~/.config/openclaw-seo")
+        cache = os.path.expanduser("~/.config/seo-skill")
     else:
         cfg = _load_cfg(project_root)
-        cache = cfg.get("cache_dir") or os.path.expanduser("~/.config/openclaw-seo")
+        cache = cfg.get("cache_dir") or os.path.expanduser("~/.config/seo-skill")
     db_dir = os.path.join(cache, "drift")
     os.makedirs(db_dir, exist_ok=True)
     return os.path.join(db_dir, "baselines.db")

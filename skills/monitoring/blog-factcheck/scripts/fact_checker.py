@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Cross-model factcheck orchestrator for Acme blog posts.
+"""Cross-model factcheck orchestrator for blog posts.
 
-Phase 2B of seo-strategy/v2. Runs the deterministic claim extraction +
-helper-tool verification, then writes a structured JSON report. The
-LLM-driven steps (claim extraction, paraphrase reasoning, tier override
-arbitration) happen in the Quality Critic agent (GPT-5.4 `xhigh`) when
-spawned via the openclaw `Task` tool — keeping Generator (Gemini 3.1 Pro /
-Gemini 3 Flash) ≠ Critic (GPT-5.4) per Constitution Article 5.
+Phase 2B of the blog publish pipeline. Runs the deterministic claim
+extraction + helper-tool verification, then writes a structured JSON
+report. The LLM-driven steps (claim extraction, paraphrase reasoning,
+tier override arbitration) happen in the Quality Critic agent
+(GPT-5.4 `xhigh`) when spawned via the host's subagent / Task tool —
+keeping Generator (Gemini 3.1 Pro / Gemini 3 Flash) ≠ Critic (GPT-5.4)
+per Constitution Article 5.
 
 This script is the deterministic orchestrator: it extracts cited claims,
 runs `claim_verifier.py` + `source_validator.py` per claim, and emits a

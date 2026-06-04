@@ -125,7 +125,7 @@ Compare discovered pages vs existing sitemap to find gaps.
 
 **Step 7: Competitive Benchmarking (OPTIONAL — requires APIFY_API_TOKEN)**
 
-If the `APIFY_API_TOKEN` is set in `~/.openclaw/.env`, add competitive context:
+If the `APIFY_API_TOKEN` is set in `~/.config/seo-skill/.env`, add competitive context:
 
 ```bash
 # 7a: Your site's authority + backlinks + traffic

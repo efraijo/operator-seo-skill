@@ -5,14 +5,6 @@ user-invocable: false
   End-to-end SEO report generation skill. Takes a domain name and produces a client-facing,
   print-ready PDF proposal (Next.js/Tailwind). Orchestrates data collection, competitive analysis,
   report coding, quality review, and delivery. Fully replicable — same input produces same quality output.
-metadata:
-  {
-    "openclaw":
-      {
-        "emoji": "📊",
-        "requires": { "tools": ["bash", "read_file", "write_file", "sessions_spawn"] },
-      },
-  }
 ---
 
 # SEO Report Generator

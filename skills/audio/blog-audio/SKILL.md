@@ -2,15 +2,6 @@
 name: blog-audio
 description: Generate podcast-style audio versions of published blog posts using Gemini Flash TTS or MiniMax via Replicate (both production providers, ~$0.50 per audio typical).
 user-invocable: true
-metadata:
-  {
-    "openclaw":
-      {
-        "emoji": "🎧",
-        "requires": { "bins": ["uv"], "env": ["GEMINI_API_KEY"] },
-        "primaryEnv": "GEMINI_API_KEY",
-      },
-  }
 ---
 
 # blog-audio
@@ -121,7 +112,7 @@ Only proceed if user confirms.
 | `GEMINI_API_KEY` | All providers | Dialogue gen, tag annotation, Gemini TTS |
 | `REPLICATE_API_TOKEN` | `--provider minimax` only | MiniMax TTS |
 
-Keys are loaded from `~/.openclaw/.env` or environment.
+Keys are loaded from `~/.config/seo-skill/.env` or environment.
 
 ## Cost Estimate
 

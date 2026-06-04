@@ -148,7 +148,7 @@ Read these on-demand when needed (do NOT read all upfront):
 ## Available Tools (in priority order)
 
 ### 1. `web_fetch` — PRIMARY (Firecrawl-backed, handles JS rendering)
-The gateway's built-in `web_fetch` tool uses Firecrawl (API key: `FIRECRAWL_API_KEY` in `~/.openclaw/.env`).
+The gateway's built-in `web_fetch` tool uses Firecrawl (API key: `FIRECRAWL_API_KEY` in `~/.config/seo-skill/.env`).
 It returns **clean markdown + metadata** and handles JS-rendered SPAs that raw curl cannot.
 
 ```
@@ -162,7 +162,7 @@ web_fetch({ url: "https://example.com", extractMode: "markdown" })
 - Any page where you need clean readable text
 
 ### 2. `web_search` — SERP ANALYSIS (Brave Search API)
-The gateway's built-in `web_search` tool uses Brave Search (`BRAVE_API_KEY` in `~/.openclaw/.env`).
+The gateway's built-in `web_search` tool uses Brave Search (`BRAVE_API_KEY` in `~/.config/seo-skill/.env`).
 Use it for competitive analysis, indexation checks, and SERP feature detection.
 
 ```
@@ -236,7 +236,7 @@ All scripts located in `skills/scripts/`:
 | Competitor SEO comparison | `run-apify-semrush-da.sh` | Semrush Authority Score for bulk domain comparison |
 | SERP keyword positions | `run-apify-serp.sh` | Google SERP results, PAA, related queries |
 
-### 6. Apify SEO Scrapers (API key: `APIFY_API_TOKEN` in `~/.openclaw/.env`)
+### 6. Apify SEO Scrapers (API key: `APIFY_API_TOKEN` in `~/.config/seo-skill/.env`)
 
 These scripts scrape Ahrefs, Semrush, Google SERP, Moz, and Ubersuggest data via Apify actors. They provide the competitive intelligence data (DA, backlinks, keywords, traffic) that the core tools cannot.
 

@@ -168,9 +168,9 @@ def main():
                 print(f"  - {f.stem}", file=sys.stderr)
         sys.exit(1)
 
-    # Load API keys from ~/.openclaw/.env if not in env already
+    # Load API keys from ~/.config/seo-skill/.env if not in env already
     if not os.environ.get("GEMINI_API_KEY"):
-        env_file = Path.home() / ".openclaw" / ".env"
+        env_file = Path(os.environ.get("SEO_ENV_FILE", Path.home() / ".config" / "seo-skill" / ".env"))
         if env_file.exists():
             print(f"Loading API keys from {env_file}")
             with open(env_file) as f:

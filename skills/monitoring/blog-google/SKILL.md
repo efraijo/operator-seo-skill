@@ -69,7 +69,7 @@ Combined GSC + GA4 dashboard for a single post.
 
 ## Integration with Publish Workflow (UC-1)
 
-Per [`IMPLEMENTATION.md` §7 UC-1](../../../../openclaw/.system/features/seo-strategy/v2/IMPLEMENTATION.md):
+Per the publish-pipeline flow (UC-1):
 
 ```
 1. Author finalizes article in `intermediate/<slug>.mdx`

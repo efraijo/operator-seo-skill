@@ -66,7 +66,7 @@ def _stub_config(reason: str) -> dict[str, Any]:
         "content_dir": "content/blog",
         "voice_path": None,
         "silos": [],
-        "cache_dir": str(Path.home() / ".config" / "openclaw-seo" / "default"),
+        "cache_dir": str(Path.home() / ".config" / "seo-skill" / "default"),
         "tier_1_first_party": [],
         "_project_root": None,
         "_loaded_from": None,
@@ -112,8 +112,8 @@ def load_config(project_root_arg: str | None = None) -> dict[str, Any]:
 
     # Cache dir: explicit > slug-derived > generic
     if not cfg.get("cache_dir"):
-        slug = cfg.get("slug", "openclaw")
-        cfg["cache_dir"] = str(Path.home() / ".config" / f"{slug}-seo")
+        slug = cfg.get("slug", "default")
+        cfg["cache_dir"] = str(Path.home() / ".config" / "seo-skill" / slug)
     cache = Path(cfg["cache_dir"]).expanduser()
     cache.mkdir(parents=True, exist_ok=True)
     cfg["cache_dir"] = str(cache)
